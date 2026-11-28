@@ -63,6 +63,7 @@ export type Event = DesignEvent & {
   paymentStatus: string;
   paymentSource?: string;
   publishedAt: string | null;
+  dateChange?: { revision: number; startAt: string; timeZone: string };
   updatedAt?: string;
   createdAt?: string;
   coupleUserIds?: string[];

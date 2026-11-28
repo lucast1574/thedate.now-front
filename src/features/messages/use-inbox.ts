@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslator } from "@/lib/i18n/react";
 import { api } from "@/lib/api/client";
 import { refreshInboxStatus } from "./inbox-updates";
-import type { Conversation, InboxMessage, MessagePage } from "./types";
+import type { InboxMessage, MessagePage } from "./types";
+import { mergeMessages } from "./merge-messages";
+import { useConversations } from "./use-conversations";
 
 export function useInbox(
   eventId: string,
@@ -11,54 +13,22 @@ export function useInbox(
 ) {
   const i18n = useTranslator();
   const base = `/api/backend/events/${eventId}/conversations`;
-  const [conversations, setConversations] = useState<Conversation[]>([]);
   const [guestId, setGuestId] = useState(initialGuest || "");
   const [messages, setMessages] = useState<InboxMessage[]>([]);
   const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
+  const [loadedGuest, setLoadedGuest] = useState("");
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
   const running = useRef(false),
     selected = useRef(initialGuest || "");
-  const request = useRef<{ id: string; text: string; guest: string } | null>(
-    null,
+  const opened = useRef("");
+  const requests = useRef(new Map<string, { id: string; text: string }>());
+  const { conversations, loading, refresh } = useConversations(
+    base,
+    visible,
+    setError,
   );
-  const refresh = useCallback(async () => {
-    const list = await api<Conversation[]>(base, undefined, undefined, i18n);
-    setConversations(list);
-  }, [base, i18n]);
-  useEffect(() => {
-    if (!visible) return;
-    let active = true;
-    const load = async () => {
-      try {
-        const list = await api<Conversation[]>(
-          base,
-          undefined,
-          undefined,
-          i18n,
-        );
-        if (active) {
-          setConversations(list);
-          setLoading(false);
-        }
-      } catch (e) {
-        if (active) {
-          setError((e as Error).message);
-          setLoading(false);
-        }
-      }
-    };
-    void load();
-    const timer = window.setInterval(() => {
-      if (!document.hidden) void load();
-    }, 12000);
-    return () => {
-      active = false;
-      window.clearInterval(timer);
-    };
-  }, [base, i18n, visible]);
   useEffect(() => {
     if (!guestId || !visible) return;
     let active = true;
@@ -71,16 +41,14 @@ export function useInbox(
           i18n,
         );
         if (!active) return;
-        setMessages((current) => {
-          const merged = new Map(
-            current.filter((m) => m.guestId === guestId).map((m) => [m.id, m]),
-          );
-          page.messages.forEach((m) => merged.set(m.id, m));
-          return [...merged.values()].sort((a, b) =>
-            a.createdAt.localeCompare(b.createdAt),
-          );
-        });
-        setHasMore(page.hasMore);
+        setMessages((current) =>
+          mergeMessages(current, page.messages, guestId),
+        );
+        if (opened.current !== guestId) {
+          opened.current = guestId;
+          setHasMore(page.hasMore);
+          setLoadedGuest(guestId);
+        }
         const latest = page.messages.find((m) => m.direction === "in");
         if (latest) {
           await api(
@@ -93,7 +61,10 @@ export function useInbox(
           if (active) await refresh();
         }
       } catch (e) {
-        if (active) setError((e as Error).message);
+        if (active) {
+          setLoadedGuest(guestId);
+          setError((e as Error).message);
+        }
       }
     };
     void load();
@@ -133,17 +104,15 @@ export function useInbox(
     });
   const send = (text: string) =>
     run(async () => {
-      if (
-        !request.current ||
-        request.current.text !== text ||
-        request.current.guest !== guestId
-      )
-        request.current = { id: crypto.randomUUID(), text, guest: guestId };
+      const previous = requests.current.get(guestId);
+      const request =
+        previous?.text === text ? previous : { id: crypto.randomUUID(), text };
+      requests.current.set(guestId, request);
       const result = await api<InboxMessage>(
         `${base}/${guestId}`,
         "POST",
         {
-          requestId: request.current.id,
+          requestId: request.id,
           text,
           replyTo: [...messages].reverse().find((m) => m.direction === "in")
             ?.id,
@@ -151,17 +120,21 @@ export function useInbox(
         i18n,
       );
       if (selected.current === guestId)
-        setMessages((current) => [
-          ...current.filter((m) => m.id !== result.id),
-          result,
-        ]);
+        setMessages((current) => mergeMessages(current, [result], guestId));
+      void refresh().catch(() => undefined);
+      if (result.delivery === "failed") {
+        requests.current.delete(guestId);
+        throw new Error(
+          i18n("WhatsApp rechazó el envío. Puedes intentarlo de nuevo."),
+        );
+      }
       if (result.delivery !== "sent")
         throw new Error(
           i18n(
             "El envío necesita verificación en WhatsApp. No lo repitas para evitar duplicados.",
           ),
         );
-      request.current = null;
+      requests.current.delete(guestId);
     });
   const older = () =>
     run(async () => {
@@ -173,16 +146,25 @@ export function useInbox(
         undefined,
         i18n,
       );
-      setMessages((current) => [...page.messages].reverse().concat(current));
-      setHasMore(page.hasMore);
+      if (selected.current === guestId) {
+        setMessages((current) =>
+          mergeMessages(current, page.messages, guestId),
+        );
+        setHasMore(page.hasMore);
+      }
     });
   return {
     conversations,
     guestId,
     select: (id: string) => {
+      if (selected.current === id) return;
       selected.current = id;
+      opened.current = "";
       setGuestId(id);
       setMessages([]);
+      setLoadedGuest("");
+      setHasMore(false);
+      setError("");
     },
     messages,
     hasMore,
@@ -191,6 +173,7 @@ export function useInbox(
     send,
     busy,
     loading,
+    threadLoading: loadedGuest !== guestId,
     error,
     reload: () => setRevision((v) => v + 1),
   };

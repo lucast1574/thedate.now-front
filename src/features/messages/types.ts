@@ -16,5 +16,18 @@ export type Conversation = {
   last: InboxMessage;
   unread: boolean;
   pending: boolean;
+  hasIncoming?: boolean;
 };
 export type MessagePage = { messages: InboxMessage[]; hasMore: boolean };
+export type MessageCampaign = {
+  id: string;
+  kind: "broadcast" | "date_change";
+  revision?: number;
+  text: string;
+  createdAt: string;
+  pending: number;
+  sending: number;
+  sent: number;
+  failed: number;
+  uncertain: number;
+};

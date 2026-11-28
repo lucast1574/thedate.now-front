@@ -26,8 +26,10 @@ export default function ConversationComposer({
       }}
     >
       <label>
-        {i18n("Respuesta por WhatsApp")}
+        {i18n("Mensaje de WhatsApp")}
         <textarea
+          name="message"
+          autoComplete="off"
           value={text}
           onChange={(e) => onTextChange(e.target.value)}
           onKeyDown={(e) => {

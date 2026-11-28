@@ -96,7 +96,7 @@ export default function MessageCenter({
         aria-labelledby={canPayments ? `${id}-conversations` : undefined}
       >
         <MessagesWorkspace
-          key={params.get("guest") || "conversations"}
+          key={`${event.id}:${params.get("guest") || "conversations"}`}
           event={event}
           guests={guests}
           canPayments={canPayments}

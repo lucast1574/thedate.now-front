@@ -120,11 +120,15 @@ function ManagerWorkspace({ id }: { id: string }) {
             </p>
           </div>
         </header>
-        {!event.isDemo && user && (
-          <div className="manager-event-navigation">
-            <p className="manager-event-context">{event.title}</p>
-          </div>
-        )}
+        {(tab !== "messages" ||
+          requested === "payments" ||
+          params.get("view") === "payments") &&
+          !event.isDemo &&
+          user && (
+            <div className="manager-event-navigation">
+              <p className="manager-event-context">{event.title}</p>
+            </div>
+          )}
         <Alert>{error}</Alert>
         <Alert variant="success">{manager.notice}</Alert>
         {!allowed ? (

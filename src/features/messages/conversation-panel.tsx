@@ -12,6 +12,7 @@ import ConversationComposer from "./conversation-composer";
 import Icon from "@/components/icon";
 import type { InboxMessage } from "./types";
 import type { useInbox } from "./use-inbox";
+import { useThreadScroll } from "./use-thread-scroll";
 export default function ConversationPanel({
   event,
   guest,
@@ -19,6 +20,8 @@ export default function ConversationPanel({
   canPayments,
   onGuestUpdated,
   active = true,
+  text,
+  onTextChange,
 }: {
   event: Event;
   guest: Guest;
@@ -26,19 +29,21 @@ export default function ConversationPanel({
   canPayments: boolean;
   onGuestUpdated: () => Promise<void>;
   active?: boolean;
+  text: string;
+  onTextChange: (value: string) => void;
 }) {
   const i18n = useTranslator(),
-    [text, setText] = useState(""),
     [receipt, setReceipt] = useState<InboxMessage | null>(null);
   const ledger = useGuestPayments(event.id, canPayments && active);
   const now = useClock();
   const current = inbox.conversations.find((c) => c.guestId === guest.id);
+  const thread = useThreadScroll(inbox.messages, active && !receipt);
   return (
     <section className="inbox-conversation" aria-label={fullName(guest)}>
       <header className="inbox-person">
         <div>
           <h2>{fullName(guest)}</h2>
-          <p>{event.title}</p>
+          <p>{guest.phone}</p>
           <ConversationSync
             eventId={event.id}
             guestId={guest.id}
@@ -60,7 +65,10 @@ export default function ConversationPanel({
             className={
               current?.pending ? "office-button inbox-attend" : undefined
             }
-            disabled={inbox.busy || current?.last.direction !== "in"}
+            disabled={
+              inbox.busy ||
+              !(current?.hasIncoming ?? current?.last.direction === "in")
+            }
             onClick={() => void inbox.attend(Boolean(current?.pending))}
           >
             {current?.pending && <Icon name="lucide:check-check" />}
@@ -82,7 +90,12 @@ export default function ConversationPanel({
         />
       ) : (
         <>
-          <div className="inbox-thread" aria-live="polite">
+          <div
+            className="inbox-thread"
+            {...thread}
+            role="log"
+            aria-label={i18n("Mensajes")}
+          >
             {inbox.hasMore && (
               <button
                 type="button"
@@ -92,7 +105,10 @@ export default function ConversationPanel({
                 {i18n("Ver mensajes anteriores")}
               </button>
             )}
-            {!inbox.messages.length && (
+            {inbox.threadLoading && (
+              <p role="status">{i18n("Cargando mensajes…")}</p>
+            )}
+            {!inbox.threadLoading && !inbox.messages.length && (
               <p className="inbox-empty">
                 {i18n("Todavía no hay mensajes en esta conversación.")}
               </p>
@@ -160,7 +176,7 @@ export default function ConversationPanel({
             busy={inbox.busy}
             send={inbox.send}
             text={text}
-            onTextChange={setText}
+            onTextChange={onTextChange}
           />
         </>
       )}

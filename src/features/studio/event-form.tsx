@@ -33,6 +33,11 @@ export default function EventForm({
   onSubmit: (e: FormEvent) => void;
 }) {
   const i18n = useTranslator();
+  const dateChanged = Boolean(
+    selected?.publishedAt &&
+    (Date.parse(selected.startAt) !== Date.parse(draft.startAt) ||
+      selected.timeZone !== draft.timeZone),
+  );
 
   return (
     <form
@@ -142,9 +147,22 @@ export default function EventForm({
                   "Tu diseño se conserva al continuar. Activa tu evento con un único pago.",
                 )}
         </p>
-        <ActionButton className="office-button" disabled={busy}>
+        {dateChanged && (
+          <ActionButton
+            className="quiet-button"
+            disabled={busy}
+            value="save-only"
+          >
+            {i18n("Guardar sin avisar")}
+          </ActionButton>
+        )}
+        <ActionButton
+          className="office-button"
+          disabled={busy}
+          value={dateChanged ? "date-notice" : undefined}
+        >
           {selected
-            ? i18n("Guardar cambios")
+            ? i18n(dateChanged ? "Guardar y preparar aviso" : "Guardar cambios")
             : courtesy
               ? i18n("Crear mi invitación gratis")
               : i18n("Continuar al pago")}{" "}
