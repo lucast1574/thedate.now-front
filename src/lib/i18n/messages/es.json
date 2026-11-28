@@ -2536,5 +2536,10 @@
   "Nueva fecha": "Nueva fecha",
   "Compartir fecha e invitación": "Compartir fecha e invitación",
   "Fecha actual": "Fecha actual",
-  "Aún no hay conversaciones": "Aún no hay conversaciones"
+  "Aún no hay conversaciones": "Aún no hay conversaciones",
+  "Escribir mensaje": "Escribir mensaje",
+  "Cambiar la fecha del evento": "Cambiar la fecha del evento",
+  "Cambiar fecha y reenviar": "Cambiar fecha y reenviar",
+  "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.": "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.",
+  "El aviso de la nueva fecha se está preparando automáticamente.": "El aviso de la nueva fecha se está preparando automáticamente."
 }

@@ -2536,5 +2536,10 @@
   "Nueva fecha": "New date",
   "Compartir fecha e invitación": "Share the date and invitation",
   "Fecha actual": "Current date",
-  "Aún no hay conversaciones": "No conversations yet"
+  "Aún no hay conversaciones": "No conversations yet",
+  "Escribir mensaje": "Write a message",
+  "Cambiar la fecha del evento": "Change the event date",
+  "Cambiar fecha y reenviar": "Change date and resend",
+  "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.": "Once you confirm, guests who already received the invitation will automatically get a new WhatsApp message with the updated date and their personal link.",
+  "El aviso de la nueva fecha se está preparando automáticamente.": "The new date notice is being prepared automatically."
 }

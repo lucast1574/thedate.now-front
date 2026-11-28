@@ -51,6 +51,28 @@
   color: var(--ui-muted);
   font-size: 12px;
 }
+.inbox-sent-contacts {
+  gap: 8px;
+}
+.inbox-sent-contacts h2 {
+  margin: 8px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ui-muted);
+}
+.inbox-sent-contacts > button strong {
+  overflow-wrap: anywhere;
+}
+.inbox-sent-contacts > button .inbox-contact-action {
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ui-accent);
+}
+.inbox-contact-action .ui-icon {
+  width: 15px;
+  height: 15px;
+}
 .messages-workspace .inbox-select-empty {
   border: 1px solid var(--ui-border);
   background: color-mix(in srgb, var(--ui-soft) 30%, var(--ui-surface));

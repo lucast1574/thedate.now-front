@@ -48,19 +48,15 @@ export default function Studio({
   async function save(e: FormEvent) {
     e.preventDefault();
     const submitter = (e.nativeEvent as SubmitEvent | undefined)?.submitter;
-    const prepareNotice = submitter?.getAttribute("value") === "date-notice";
-    const eventId = events.selected?.id;
+    const dateNoticeConfirmed =
+      submitter?.getAttribute("value") === "confirm-date-change";
     await feedback.run(
       async () => {
         try {
-          const created = await events.saveEvent();
+          const created = await events.saveEvent(dateNoticeConfirmed);
           if (!created) {
             events.createDraft();
-            router.push(
-              prepareNotice && eventId
-                ? `/manager/${encodeURIComponent(eventId)}?tab=messages&notice=date`
-                : "/",
-            );
+            router.push("/");
             return;
           }
           if (created.paymentStatus === "paid") {

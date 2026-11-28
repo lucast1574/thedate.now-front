@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { useSearchParams } from "next/navigation";
 import ConfirmationDialog from "@/components/confirmation-dialog";
 import Icon from "@/components/icon";
 import Alert from "@/components/alert";
@@ -22,14 +21,11 @@ export default function CampaignActions({
   active: boolean;
 }) {
   const i18n = useTranslator();
-  const params = useSearchParams();
   const { campaigns, loaded, loadError, create } = useCampaigns(
     event.id,
     active,
   );
-  const [mode, setMode] = useState<Mode | null>(
-    params.get("notice") === "date" ? "date_change" : null,
-  );
+  const [mode, setMode] = useState<Mode | null>(null);
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -37,7 +33,11 @@ export default function CampaignActions({
   const eligible = guests.filter((guest) => Boolean(guest.phone));
   const invited = eligible.filter((guest) => Boolean(guest.sentAt)).length;
   const canSend = !eventReadOnly(event);
-  const canSendDate = canSend && Boolean(event.publishedAt) && invited > 0;
+  const canSendDate =
+    canSend &&
+    Boolean(event.publishedAt) &&
+    invited > 0 &&
+    !event.dateNoticePendingAt;
   const revision = dateChange?.revision ?? 0;
   const notified = campaigns.some(
     (item) => item.kind === "date_change" && (item.revision ?? 0) === revision,
@@ -82,6 +82,13 @@ export default function CampaignActions({
 
   return (
     <>
+      {event.dateNoticePendingAt && !notified && (
+        <p role="status">
+          {i18n(
+            "El aviso de la nueva fecha se está preparando automáticamente.",
+          )}
+        </p>
+      )}
       <div className="inbox-campaign-actions">
         {canSend && eligible.length > 0 && (
           <button

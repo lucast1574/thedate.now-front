@@ -94,12 +94,15 @@ export function useStudioEvents(
     setDraft(blankEvent(portal, i18n));
     setGuests([]);
   }
-  async function saveEvent() {
+  async function saveEvent(dateNoticeConfirmed = false) {
     if (selected) {
       await api(
         `/api/backend/events/${selected.id}`,
         "PATCH",
-        eventPayload(draft, i18n),
+        {
+          ...eventPayload(draft, i18n),
+          ...(dateNoticeConfirmed ? { dateNoticeConfirmed } : {}),
+        },
         i18n,
       );
       const list = await refreshEvents();

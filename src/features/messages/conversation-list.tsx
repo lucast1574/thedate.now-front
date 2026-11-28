@@ -2,9 +2,11 @@ import { useState } from "react";
 import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 import Listbox from "@/components/listbox";
-import { fullName, responseLabel } from "@/lib/events/attendees";
+import { fullName } from "@/lib/events/attendees";
 import type { Guest } from "@/lib/events/types";
 import type { Conversation } from "./types";
+import SentInvitationContacts from "./sent-invitation-contacts";
+import ConversationRow from "./conversation-row";
 export default function ConversationList({
   guests,
   conversations,
@@ -42,6 +44,17 @@ export default function ConversationList({
   const recipients = picking
     ? guests.filter((guest) => guest.phone && searchable(guest))
     : [];
+  const withConversation = new Set(conversations.map((item) => item.guestId));
+  const sentContacts =
+    !picking && !loading && filter === "all"
+      ? guests.filter(
+          (guest) =>
+            guest.sentAt &&
+            guest.phone &&
+            !withConversation.has(guest.id) &&
+            searchable(guest),
+        )
+      : [];
   const filtered = conversations.filter((c) => {
     const guest = byId.get(c.guestId);
     return (
@@ -90,7 +103,7 @@ export default function ConversationList({
             value={filter}
             onValueChange={setFilter}
           >
-            <option value="all">{i18n("Todas las conversaciones")}</option>
+            <option value="all">{i18n("Todos")}</option>
             <option value="pending">{i18n("Pendientes de atender")}</option>
             <option value="attended">{i18n("Atendidas")}</option>
           </Listbox>
@@ -114,65 +127,56 @@ export default function ConversationList({
             <small>{guest.phone}</small>
           </button>
         ))}
-      {!picking && !loading && conversations.length > 0 && !filtered.length && (
-        <p className="inbox-filter-empty">
-          {i18n("No hay conversaciones con estos filtros.")}
-        </p>
-      )}
+      {!picking &&
+        !loading &&
+        !filtered.length &&
+        !sentContacts.length &&
+        (query.trim() || filter !== "all" || conversations.length > 0) && (
+          <p className="inbox-filter-empty">
+            {i18n("No hay conversaciones con estos filtros.")}
+          </p>
+        )}
 
       {!picking && loading && <p role="status">{i18n("Cargando mensajes…")}</p>}
-      {!picking && !loading && !conversations.length && (
-        <div className="inbox-empty">
-          <Icon name="lucide:messages-square" />
-          <h2>{i18n("Aún no hay conversaciones")}</h2>
-          <p>
-            {i18n(
-              "Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.",
-            )}
-          </p>
-        </div>
-      )}
+      {!picking &&
+        !loading &&
+        !query.trim() &&
+        filter === "all" &&
+        !conversations.length &&
+        !sentContacts.length && (
+          <div className="inbox-empty">
+            <Icon name="lucide:messages-square" />
+            <h2>{i18n("Aún no hay conversaciones")}</h2>
+            <p>
+              {i18n(
+                "Los mensajes de WhatsApp de este evento aparecerán aquí. Puedes iniciar un chat desde Nuevo mensaje.",
+              )}
+            </p>
+          </div>
+        )}
       {!picking &&
         filtered.map((conversation) => {
           const guest = byId.get(conversation.guestId);
           if (!guest) return null;
           return (
-            <button
+            <ConversationRow
               key={guest.id}
-              type="button"
-              className={guest.id === selectedId ? "is-selected" : ""}
-              aria-pressed={guest.id === selectedId}
-              onClick={() => onSelect(guest.id)}
-            >
-              <span>
-                <strong>{fullName(guest)}</strong>
-                <time dateTime={conversation.last.createdAt}>
-                  {new Date(conversation.last.createdAt).toLocaleDateString(
-                    i18n.locale,
-                  )}
-                </time>
-              </span>
-              <p>{conversation.last.text || i18n("Adjunto recibido")}</p>
-              <span>
-                <small>{responseLabel(guest, now, i18n)}</small>
-                {conversation.unread ? (
-                  <small className="inbox-new">{i18n("Nuevo")}</small>
-                ) : (
-                  (conversation.hasIncoming ??
-                    conversation.last.direction === "in") && (
-                    <small
-                      className={`conversation-status ${conversation.pending ? "is-pending" : "is-attended"}`}
-                    >
-                      {conversation.pending
-                        ? i18n("Pendiente")
-                        : i18n("Atendido")}
-                    </small>
-                  )
-                )}
-              </span>
-            </button>
+              guest={guest}
+              conversation={conversation}
+              selected={guest.id === selectedId}
+              onSelect={() => onSelect(guest.id)}
+              now={now}
+            />
           );
         })}
+      {sentContacts.length > 0 && (
+        <SentInvitationContacts
+          guests={sentContacts}
+          now={now}
+          selectedId={selectedId}
+          onSelect={onSelect}
+        />
+      )}
     </aside>
   );
 }
