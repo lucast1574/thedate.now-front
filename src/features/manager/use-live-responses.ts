@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { APIRequestError } from "@/lib/api/client";
 
 export function useLiveResponses(
   enabled: boolean,
@@ -9,6 +10,7 @@ export function useLiveResponses(
     if (!enabled) return;
     let stopped = false;
     let pending = false;
+    let consecutiveFailures = 0;
     let timer: ReturnType<typeof setTimeout>;
     async function sync() {
       clearTimeout(timer);
@@ -16,8 +18,12 @@ export function useLiveResponses(
       pending = true;
       try {
         await refresh();
+        consecutiveFailures = 0;
       } catch (error) {
-        if (!stopped) onError((error as Error).message);
+        consecutiveFailures++;
+        const transient = error instanceof APIRequestError && error.transient;
+        if (!stopped && (!transient || consecutiveFailures >= 2))
+          onError((error as Error).message);
       } finally {
         pending = false;
         if (!stopped) timer = setTimeout(sync, 5000);

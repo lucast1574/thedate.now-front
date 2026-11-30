@@ -300,3 +300,26 @@ test("sharing scope reaches the backend without forwarding arbitrary query optio
   );
   assert.equal(target, "https://api.thedate.now/events?scope=sharing");
 });
+
+test("studio proxy replaces upstream HTML with a private JSON error", async () => {
+  for (const status of [200, 401, 503]) {
+    const proxy = proxyFixture(
+      "session",
+      () =>
+        new Response("<!DOCTYPE html><h1>Gateway</h1>", {
+          status,
+          headers: { "Content-Type": "text/html" },
+        }),
+    );
+    const result = await proxy(
+      request(),
+      ["events", "event", "seating"],
+      "GET",
+    );
+    assert.equal(result.status, 502);
+    assert.equal(result.headers.get("Cache-Control"), "private, no-store");
+    assert.deepEqual(await result.json(), {
+      error: "No se pudo completar la acción",
+    });
+  }
+});

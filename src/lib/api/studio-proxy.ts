@@ -77,8 +77,20 @@ export async function proxyStudio(
     },
     body,
   });
-  const response = forwardJSON(result);
-  if (deviceRegistration && result?.ok && body) {
+  const contentType = result?.headers.get("Content-Type") ?? "";
+  const upstream = /^application\/(?:[\w.+-]+\+)?json(?:\s*;|$)/i.test(
+    contentType,
+  )
+    ? result
+    : null;
+  if (!upstream) void result?.body?.cancel().catch(() => undefined);
+  const response = upstream
+    ? forwardJSON(upstream)
+    : Response.json(
+        { error: i18n("No se pudo completar la acción") },
+        { status: 502 },
+      );
+  if (deviceRegistration && upstream?.ok && body) {
     const data = JSON.parse(body) as {
       installationId: string;
       platform: string;
@@ -91,8 +103,8 @@ export async function proxyStudio(
     }
   }
   if (
-    result?.status === 401 ||
-    (joined === "profile" && method === "DELETE" && result?.ok)
+    upstream?.status === 401 ||
+    (joined === "profile" && method === "DELETE" && upstream?.ok)
   )
     await clearSession();
   response.headers.set("Cache-Control", "private, no-store");

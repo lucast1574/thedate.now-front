@@ -6,7 +6,7 @@ import {
   onRegistered,
   register,
 } from "@firebase/messaging";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import type { WebPushConfig } from "@/lib/firebase/web-config";
 import { refreshInboxStatus } from "./inbox-updates";
 

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 const require = createRequire(import.meta.url);
 const { loadSource } = require("./support/load-source.cjs");
+const { APIRequestError } = loadSource("src/lib/api/client.ts");
 
 function harness(enabled = true, refresh = async () => {}) {
   const listeners = new Map(),
@@ -20,6 +21,7 @@ function harness(enabled = true, refresh = async () => {}) {
     "src/features/manager/use-live-responses.ts",
     {
       mocks: {
+        "@/lib/api/client": { APIRequestError },
         react: {
           useEffect: (effect) => {
             cleanup = effect();
@@ -98,5 +100,23 @@ test("live responses retry after failures and stay disabled for inactive events"
   await h.listeners.get("focus")();
   assert.deepEqual(h.errors, ["Sin conexión"]);
   assert.equal(h.timers.size, 1);
+  h.cleanup();
+});
+
+test("live responses tolerate the first transient failure and start a new retry window after recovery", async () => {
+  let fail = true;
+  const h = harness(true, async () => {
+    if (fail) throw new APIRequestError("Servicio no disponible", true);
+  });
+  const sync = h.listeners.get("focus");
+  await sync();
+  assert.deepEqual(h.errors, []);
+  await sync();
+  assert.deepEqual(h.errors, ["Servicio no disponible"]);
+  fail = false;
+  await sync();
+  fail = true;
+  await sync();
+  assert.equal(h.errors.length, 1);
   h.cleanup();
 });

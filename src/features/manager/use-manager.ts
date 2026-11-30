@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { eventReadOnly } from "@/lib/events/event-closure";
 import { useEventReadOnly } from "@/features/studio/use-event-read-only";
 import { useEventRecency } from "@/features/studio/use-event-recency";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import type { Event, Guest, GuestFields, User } from "@/lib/events/types";
 import { emptyPlan, type SeatingPlan } from "@/lib/events/seating";
 import { useSeatingAutosave } from "./use-seating-autosave";
@@ -19,6 +19,7 @@ export function useManager(id: string) {
   const [events, setEvents] = useState<Event[]>([]);
   const [guests, setGuests] = useState<Guest[]>([]),
     [plan, setPlan] = useState(emptyPlan);
+  const [refreshError, setRefreshError] = useState("");
   const [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false);
@@ -59,6 +60,7 @@ export function useManager(id: string) {
         setStale(false);
       } else if (!savingPlan.current && remote.version !== versionRef.current)
         setStale(true);
+      setRefreshError("");
     },
     [id, i18n],
   );
@@ -75,7 +77,11 @@ export function useManager(id: string) {
         setEvents(list);
         setEvent(found);
         setUser(current);
-        if (!found.isDemo && found.paymentStatus === "paid") await refresh();
+        if (!found.isDemo && found.paymentStatus === "paid") {
+          await refresh().catch((failure: Error) => {
+            if (active) setRefreshError(failure.message);
+          });
+        }
       })
       .catch((e) => {
         if (active) setError(e.message);
@@ -89,7 +95,7 @@ export function useManager(id: string) {
       event && !readOnly && !event.isDemo && event.paymentStatus === "paid",
     ),
     refresh,
-    setError,
+    setRefreshError,
   );
   useEffect(() => {
     if (!dirty) return;
@@ -175,7 +181,7 @@ export function useManager(id: string) {
     user,
     guests,
     plan,
-    error,
+    error: error || refreshError,
     notice,
     busy,
     dirty,

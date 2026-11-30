@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import { useTranslator } from "@/lib/i18n/react";
 import type { MessageCampaign } from "./types";
 

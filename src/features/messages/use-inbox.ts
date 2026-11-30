@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslator } from "@/lib/i18n/react";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import { refreshInboxStatus } from "./inbox-updates";
 import type { InboxMessage, MessagePage } from "./types";
 import { mergeMessages } from "./merge-messages";
@@ -17,6 +17,7 @@ export function useInbox(
   const [messages, setMessages] = useState<InboxMessage[]>([]);
   const [hasMore, setHasMore] = useState(false);
   const [error, setError] = useState("");
+  const [threadError, setThreadError] = useState("");
   const [loadedGuest, setLoadedGuest] = useState("");
   const [busy, setBusy] = useState(false);
   const [revision, setRevision] = useState(0);
@@ -24,11 +25,12 @@ export function useInbox(
     selected = useRef(initialGuest || "");
   const opened = useRef("");
   const requests = useRef(new Map<string, { id: string; text: string }>());
-  const { conversations, loading, refresh } = useConversations(
-    base,
-    visible,
-    setError,
-  );
+  const {
+    conversations,
+    loading,
+    refresh,
+    error: listError,
+  } = useConversations(base, visible);
   useEffect(() => {
     if (!guestId || !visible) return;
     let active = true;
@@ -58,12 +60,13 @@ export function useInbox(
             i18n,
           );
           refreshInboxStatus();
-          if (active) await refresh();
+          if (active) await refresh(() => active);
         }
+        if (active) setThreadError("");
       } catch (e) {
         if (active) {
           setLoadedGuest(guestId);
-          setError((e as Error).message);
+          setThreadError((e as Error).message);
         }
       }
     };
@@ -164,6 +167,7 @@ export function useInbox(
       setMessages([]);
       setLoadedGuest("");
       setHasMore(false);
+      setThreadError("");
       setError("");
     },
     messages,
@@ -174,7 +178,7 @@ export function useInbox(
     busy,
     loading,
     threadLoading: loadedGuest !== guestId,
-    error,
+    error: error || threadError || listError,
     reload: () => setRevision((v) => v + 1),
   };
 }

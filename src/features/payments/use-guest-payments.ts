@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import { useTranslator } from "@/lib/i18n/react";
 import type { GuestPayment } from "@/lib/events/admission";
 export function useGuestPayments(eventId: string, enabled: boolean) {

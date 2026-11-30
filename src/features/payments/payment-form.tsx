@@ -1,6 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { useTranslator } from "@/lib/i18n/react";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 import type { Event, Guest } from "@/lib/events/types";
 import {
   admissionMoney,

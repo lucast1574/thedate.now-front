@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslator } from "@/lib/i18n/react";
-import { api } from "@/lib/api/client";
+import { studioAPI as api } from "@/lib/api/client";
 
 export default function ConversationSync({
   eventId,
