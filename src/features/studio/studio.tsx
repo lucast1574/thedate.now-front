@@ -49,7 +49,7 @@ export default function Studio({
     e.preventDefault();
     const submitter = (e.nativeEvent as SubmitEvent | undefined)?.submitter;
     const dateNoticeConfirmed =
-      submitter?.getAttribute("value") === "confirm-date-change";
+      submitter?.getAttribute("value") === "confirm-invitation-change";
     await feedback.run(
       async () => {
         try {

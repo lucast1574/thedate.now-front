@@ -2541,5 +2541,12 @@
   "Cambiar la fecha del evento": "Cambiar la fecha del evento",
   "Cambiar fecha y reenviar": "Cambiar fecha y reenviar",
   "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.": "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.",
-  "El aviso de la nueva fecha se está preparando automáticamente.": "El aviso de la nueva fecha se está preparando automáticamente."
+  "El aviso de la nueva fecha se está preparando automáticamente.": "El aviso de la nueva fecha se está preparando automáticamente.",
+  "Confirmar cambios y reenviar la invitación": "Confirmar cambios y reenviar la invitación",
+  "Ubicación anterior": "Ubicación anterior",
+  "Nueva ubicación": "Nueva ubicación",
+  "Quienes ya recibieron la invitación recibirán por WhatsApp el enlace actualizado y una nueva encuesta. Su respuesta volverá a Pendiente.": "Quienes ya recibieron la invitación recibirán por WhatsApp el enlace actualizado y una nueva encuesta. Su respuesta volverá a Pendiente.",
+  "Guardar y reenviar": "Guardar y reenviar",
+  "Compartir la invitación actualizada": "Compartir la invitación actualizada",
+  "El reenvío de la invitación se está preparando automáticamente.": "El reenvío de la invitación se está preparando automáticamente."
 }

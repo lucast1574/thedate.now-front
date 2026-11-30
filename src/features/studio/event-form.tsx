@@ -21,7 +21,8 @@ import EventDressFields from "./event-dress-fields";
 import EventMaybeChoice from "./event-maybe-choice";
 import EventGiftsChoice from "./event-gifts-choice";
 import EventAdmission from "./event-admission";
-import DateChangeConfirmation from "./date-change-confirmation";
+import InvitationChangeConfirmation from "./invitation-change-confirmation";
+import { invitationChanges } from "@/lib/events/invitation-changes";
 export default function EventForm({
   draft,
   setDraft,
@@ -41,21 +42,18 @@ export default function EventForm({
 }) {
   const i18n = useTranslator();
   const formId = useId();
-  const [confirmDate, setConfirmDate] = useState(false);
-  const dateChanged = Boolean(
-    selected?.publishedAt &&
-    (Date.parse(selected.startAt) !== Date.parse(draft.startAt) ||
-      selected.timeZone !== draft.timeZone),
-  );
+  const [confirmResend, setConfirmResend] = useState(false);
+  const changes = selected?.publishedAt && invitationChanges(selected, draft);
 
   function submit(event: FormEvent) {
     const submitter = (event.nativeEvent as SubmitEvent).submitter;
     if (
-      dateChanged &&
-      submitter?.getAttribute("value") !== "confirm-date-change"
+      changes &&
+      (changes.date || changes.location) &&
+      submitter?.getAttribute("value") !== "confirm-invitation-change"
     ) {
       event.preventDefault();
-      setConfirmDate(true);
+      setConfirmResend(true);
       return;
     }
     onSubmit(event);
@@ -183,14 +181,15 @@ export default function EventForm({
           </ActionButton>
         </div>
       </form>
-      {confirmDate && selected && (
-        <DateChangeConfirmation
+      {confirmResend && changes && selected && (
+        <InvitationChangeConfirmation
           event={selected}
           draft={draft}
+          changes={changes}
           formId={formId}
           busy={busy}
           error={error}
-          onClose={() => setConfirmDate(false)}
+          onClose={() => setConfirmResend(false)}
         />
       )}
     </>

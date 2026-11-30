@@ -181,6 +181,7 @@
 .inbox-date-change > div {
   display: grid;
   gap: 4px;
+  overflow-wrap: anywhere;
 }
 .inbox-campaign-history {
   list-style: none;

@@ -42,9 +42,11 @@ export default function CampaignActions({
   const notified = campaigns.some(
     (item) => item.kind === "date_change" && (item.revision ?? 0) === revision,
   );
-  const dateNoticeLabel = dateChange
-    ? "Avisar el cambio de fecha"
-    : "Compartir fecha e invitación";
+  const dateNoticeLabel = dateChange?.locationChanged
+    ? "Compartir la invitación actualizada"
+    : dateChange
+      ? "Avisar el cambio de fecha"
+      : "Compartir fecha e invitación";
   const date = mode === "date_change";
   const count = date ? invited : eligible.length;
 
@@ -85,7 +87,7 @@ export default function CampaignActions({
       {event.dateNoticePendingAt && !notified && (
         <p role="status">
           {i18n(
-            "El aviso de la nueva fecha se está preparando automáticamente.",
+            "El reenvío de la invitación se está preparando automáticamente.",
           )}
         </p>
       )}

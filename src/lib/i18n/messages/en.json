@@ -2541,5 +2541,12 @@
   "Cambiar la fecha del evento": "Change the event date",
   "Cambiar fecha y reenviar": "Change date and resend",
   "Al confirmar, se reenviará automáticamente la invitación por WhatsApp a quienes ya la recibieron. El mensaje incluirá la nueva fecha y su enlace personal.": "Once you confirm, guests who already received the invitation will automatically get a new WhatsApp message with the updated date and their personal link.",
-  "El aviso de la nueva fecha se está preparando automáticamente.": "The new date notice is being prepared automatically."
+  "El aviso de la nueva fecha se está preparando automáticamente.": "The new date notice is being prepared automatically.",
+  "Confirmar cambios y reenviar la invitación": "Confirm changes and resend the invitation",
+  "Ubicación anterior": "Previous location",
+  "Nueva ubicación": "New location",
+  "Quienes ya recibieron la invitación recibirán por WhatsApp el enlace actualizado y una nueva encuesta. Su respuesta volverá a Pendiente.": "Guests who already received the invitation will get the updated link and a new poll on WhatsApp. Their RSVP will return to Pending.",
+  "Guardar y reenviar": "Save and resend",
+  "Compartir la invitación actualizada": "Share the updated invitation",
+  "El reenvío de la invitación se está preparando automáticamente.": "The invitation resend is being prepared automatically."
 }

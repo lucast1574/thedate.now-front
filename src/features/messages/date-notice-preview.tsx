@@ -7,7 +7,7 @@ export default function DateNoticePreview({ event }: { event: Event }) {
   const previous = event.dateChange;
   return (
     <div className="inbox-date-change">
-      {previous && (
+      {previous && (previous.dateChanged || !previous.locationChanged) && (
         <div>
           <small>{i18n("Fecha anterior")}</small>
           <span>
@@ -16,9 +16,21 @@ export default function DateNoticePreview({ event }: { event: Event }) {
         </div>
       )}
       <div>
-        <small>{i18n(previous ? "Nueva fecha" : "Fecha actual")}</small>
+        <small>
+          {i18n(
+            previous && (previous.dateChanged || !previous.locationChanged)
+              ? "Nueva fecha"
+              : "Fecha actual",
+          )}
+        </small>
         <strong>{formatEventDate(event.startAt, event.timeZone, i18n)}</strong>
       </div>
+      {previous?.locationChanged && (
+        <div>
+          <small>{i18n("Nueva ubicación")}</small>
+          <strong>{event.location}</strong>
+        </div>
+      )}
       <small>
         {i18n("Cada aviso incluye el enlace personal de la invitación.")}
       </small>
