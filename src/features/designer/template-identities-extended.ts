@@ -122,5 +122,15 @@ export const extendedIdentities = localized(
       seal: "frame",
       opening: i18n("Hay una fecha que queremos marcar contigo."),
     },
+    azalea: {
+      story: "letter",
+      lead: i18n("Un amor que florece para siempre"),
+      eventLead: i18n("Una celebración para recordar"),
+      flow: "story",
+      align: "center",
+      inset: 84,
+      seal: "flower",
+      opening: i18n("Un amor que florece para siempre. Te invitamos a nuestra boda."),
+    },
   }),
 );

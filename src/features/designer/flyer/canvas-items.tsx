@@ -60,7 +60,7 @@ export default function CanvasItems({
             role="button"
             tabIndex={0}
             aria-pressed={selected}
-            aria-label={`${item.icon?.startsWith("art:") ? elementLabel(item, i18n) : item.binding === "map" ? i18n("Mapa") : item.binding === "couple_names" ? i18n("Nombres de los novios") : item.binding === "event_title" ? i18n("Nombre del evento") : item.binding === "event_date" ? i18n("Fecha y hora") : item.binding === "guest_name" ? i18n("Nombre del invitado") : item.binding === "location" ? i18n("Ubicación") : item.type === "text" ? item.text?.slice(0, 45) || i18n("Texto") : item.type === "image" ? i18n("Imagen") : i18n("Símbolo")}, capa ${index + 1}`}
+            aria-label={`${item.icon?.startsWith("art:") ? elementLabel(item, i18n) : item.binding === "map" ? i18n("Mapa") : item.binding === "couple_names" ? i18n("Nombres de los novios") : item.binding === "event_title" ? i18n("Nombre del evento") : item.binding === "event_date" ? i18n("Fecha y hora") : item.binding === "countdown" ? i18n("Cuenta regresiva") : item.binding === "guest_name" ? i18n("Nombre del invitado") : item.binding === "location" ? i18n("Ubicación") : item.type === "text" ? item.text?.slice(0, 45) || i18n("Texto") : item.type === "image" ? i18n("Imagen") : i18n("Símbolo")}, capa ${index + 1}`}
             data-locked={item.locked || undefined}
             data-photo={item.type === "image" || undefined}
             onClick={(e) => {

@@ -28,6 +28,7 @@ export function templateOpening(
     waves: "arch",
     confetti: "bloom",
     grid: "ticket",
+    azalea: "arch",
   };
   const identity = templateIdentity(template, i18n);
   return {

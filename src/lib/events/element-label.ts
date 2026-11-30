@@ -11,6 +11,7 @@ const labels = localized(
     couple_names: i18n("Nombres de los novios"),
     event_title: i18n("Nombre del evento"),
     event_date: i18n("Fecha y hora"),
+    countdown: i18n("Cuenta regresiva"),
     map: i18n("Mapa"),
     location: i18n("Ubicación"),
     dress_code: i18n("Dress code"),

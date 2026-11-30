@@ -5,7 +5,8 @@ export function fitInvitationText(item: FlyerElement, value = item.text || "") {
     item.type !== "text" ||
     !value.trim() ||
     item.binding === "map" ||
-    item.binding === "dress_code"
+    item.binding === "dress_code" ||
+    item.binding === "countdown"
   )
     return item.fontSize;
   const width = item.width,

@@ -61,7 +61,7 @@ test("24 complete templates per product never insert media from the user's libra
     const catalog = invitationTemplates().filter(
       (item) => item.kind === kind && item.mode === "flyer",
     );
-    assert.equal(catalog.length, 24);
+    assert.equal(catalog.length, kind === "wedding" ? 25 : 24);
     for (const template of catalog) {
       const library = ["private-portrait.jpg", "private-family.jpg"];
       const result = applyCompleteTemplate(

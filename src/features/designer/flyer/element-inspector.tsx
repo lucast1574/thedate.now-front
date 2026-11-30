@@ -110,6 +110,15 @@ export default function ElementInspector({
         <RestrictionsInspector item={item} onChange={onChange} kind={kind} />
       ) : item.binding === "location" ? (
         <LocationInspector key={item.id} item={item} onChange={onChange} />
+      ) : item.binding === "countdown" ? (
+        <label>
+          {i18n("Mensaje al llegar la fecha")}{" "}
+          <input
+            maxLength={120}
+            value={item.text || ""}
+            onChange={(e) => onChange({ text: e.target.value })}
+          />
+        </label>
       ) : (
         item.type === "text" && (
           <label>

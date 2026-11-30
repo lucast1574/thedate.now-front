@@ -41,7 +41,8 @@ export type InvitationTemplate = {
     | "seal"
     | "waves"
     | "confetti"
-    | "grid";
+    | "grid"
+    | "azalea";
   category?: string;
 };
 import { weddingTemplates } from "./wedding-templates";

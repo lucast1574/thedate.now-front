@@ -40,11 +40,14 @@ export function templatePhotoVariant(
           waves: "minimal",
           confetti: "celebration",
           grid: "ticket",
+          azalea: "botanical",
         } as const;
         const layout = layouts[template.layout as keyof typeof layouts];
         if (layout) {
           const title = canvas.elements.find((e) => e.id === "title")?.text;
-          const body = canvas.elements.find((e) => e.id === "body")?.text;
+          const body = canvas.elements.find(
+            (e) => e.id === "body" || e.id === "date",
+          )?.text;
           return {
             ...section,
             canvas: templateCanvas(

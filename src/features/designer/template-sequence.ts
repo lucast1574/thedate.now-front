@@ -1,4 +1,5 @@
 import { templateDress } from "./template-dress";
+import { azaleaTemplateSequence } from "./azalea-template-sequence";
 import { type Translator, spanishTranslator } from "@/lib/i18n/translator";
 import { templateResponsePage } from "./template-response-page";
 import { templateStoryPage } from "./template-story-page";
@@ -22,6 +23,8 @@ export function templateSequence(
   source?: Source,
   i18n: Translator = spanishTranslator,
 ): DesignSection[] {
+  if (template.layout === "azalea")
+    return azaleaTemplateSequence(template, source, i18n);
   const wedding = template.kind === "wedding";
   const celebration = source?.celebration || defaultCelebration(wedding, i18n);
   const text = (

@@ -15,9 +15,9 @@ const { applyTemplateToSection } = loadSource(
 const { ornamentById } = loadSource("src/lib/events/ornaments.ts");
 const { sectionIcons } = loadSource("src/lib/events/section-icons.ts");
 
-test("all 48 canvas designs have valid, editable and distinct compositions", () => {
+test("all 49 canvas designs have valid, editable and distinct compositions", () => {
   const designs = invitationTemplates().filter((item) => item.mode === "flyer");
-  assert.equal(designs.length, 48);
+  assert.equal(designs.length, 49);
   const signatures = new Set();
   for (const template of designs) {
     const canvas = templateCanvas(template);
@@ -46,7 +46,7 @@ test("all 48 canvas designs have valid, editable and distinct compositions", () 
     }
     signatures.add(JSON.stringify(canvas));
   }
-  assert.equal(signatures.size, 48);
+  assert.equal(signatures.size, 49);
 });
 
 test("a template fills an empty page and preserves other pages, music and photos", () => {

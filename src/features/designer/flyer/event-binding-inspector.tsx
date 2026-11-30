@@ -15,6 +15,7 @@ export default function EventBindingInspector({
       "couple_names",
       "event_title",
       "event_date",
+      "countdown",
       "location",
       "map",
       "dress_code",

@@ -100,4 +100,13 @@ export const extendedLayouts = {
     body: [64, 740, 592, 145, 32, "left"],
     motifs: [],
   },
+  azalea: {
+    photo: [0, 0, 720, 960],
+    photoTreatment: "cinema",
+    kicker: [72, 72, 576, 48, 20],
+    title: [48, 630, 624, 155, 86],
+    body: [84, 808, 552, 70, 26],
+    uppercase: true,
+    motifs: [],
+  },
 } satisfies Record<string, Layout>;

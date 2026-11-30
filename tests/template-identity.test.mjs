@@ -149,11 +149,12 @@ test("photo-free covers retain distinct structures and old extra layers are remo
   assert.ok(e.some((i) => i.binding === "couple_names"));
 });
 
-test("each product has 24 different cover compositions, beyond palette changes", () => {
+test("each product has distinct cover compositions, beyond palette changes", () => {
   const { templateCanvas } = loadSource(
     "src/features/designer/template-canvas.ts",
     options,
   );
+  const expected = { wedding: 25, general: 24 };
   for (const kind of ["wedding", "general"]) {
     const signatures = invitationTemplates()
       .filter((t) => t.kind === kind && t.mode === "flyer")
@@ -170,7 +171,7 @@ test("each product has 24 different cover compositions, beyond palette changes",
           ]),
         ),
       );
-    assert.equal(new Set(signatures).size, 24, kind);
+    assert.equal(new Set(signatures).size, expected[kind], kind);
   }
 });
 

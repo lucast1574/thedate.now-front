@@ -54,6 +54,7 @@ export type FlyerElement = {
     | "couple_names"
     | "event_title"
     | "event_date"
+    | "countdown"
     | "map"
     | "location"
     | "dress_code"

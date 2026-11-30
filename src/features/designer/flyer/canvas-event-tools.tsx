@@ -113,6 +113,36 @@ export default function CanvasEventTools({
           </span>
           <Icon name="plus" />
         </button>
+        <button
+          disabled={disabled}
+          onClick={() =>
+            onAdd(
+              element(
+                "text",
+                {
+                  binding: "countdown",
+                  eventBound: true,
+                  text: i18n("¡Hoy es el gran día!"),
+                  font: event.kind === "general" ? "sans" : "serif",
+                  color: draft.accentColor,
+                  x: 70,
+                  y: 120,
+                  width: canvas.width - 140,
+                  height: 150,
+                  fontSize: 42,
+                },
+                i18n,
+              ),
+            )
+          }
+        >
+          <Icon name="clock" />
+          <span>
+            {i18n("Cuenta regresiva")}{" "}
+            <small>{i18n("Días y horas hasta el evento")}</small>
+          </span>
+          <Icon name="plus" />
+        </button>
       </div>
       <CelebrationElements draft={draft} disabled={disabled} onAdd={onAdd} />
     </>

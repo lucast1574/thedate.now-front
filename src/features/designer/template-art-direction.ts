@@ -5,7 +5,8 @@ export function templateArt(template: InvitationTemplate): FlyerCanvas["art"] {
   if (template.id === "general-flyer-dinner") return "botanical";
   if (template.id === "general-flyer-ticket") return "editorial";
   const layout = template.layout || "";
-  if (["botanical", "floral", "landscape"].includes(layout)) return "botanical";
+  if (["botanical", "floral", "landscape", "azalea"].includes(layout))
+    return "botanical";
   if (["frame", "arch", "ribbon", "seal"].includes(layout)) return "romance";
   if (["nocturne", "cinematic", "monogram"].includes(layout)) return "gala";
   if (["waves", "minimal"].includes(layout)) return "coastal";

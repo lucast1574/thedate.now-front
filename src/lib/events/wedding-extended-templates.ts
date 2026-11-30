@@ -166,5 +166,20 @@ export const weddingExtendedTemplates = localized(
       layout: "grid",
       category: "Editoriales",
     },
+    {
+      id: "wedding-flyer-azalea",
+      name: i18n("Jardín de azalea"),
+      kind: "wedding",
+      mode: "flyer",
+      accent: "#385542",
+      background: "#f2e9db",
+      font: "serif",
+      style: "classic",
+      tagline: i18n(
+        "Verde bosque, papel marfil, flores de azalea y cuenta regresiva para el gran día",
+      ),
+      layout: "azalea",
+      category: "Naturales",
+    },
   ],
 );
