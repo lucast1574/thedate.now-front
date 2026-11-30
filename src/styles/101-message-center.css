@@ -252,6 +252,7 @@
   position: relative;
   min-height: 44px;
   display: inline-flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: 8px;
