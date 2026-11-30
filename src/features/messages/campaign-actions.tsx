@@ -1,5 +1,4 @@
 import { useState } from "react";
-import Icon from "@/components/icon";
 import Alert from "@/components/alert";
 import { eventReadOnly } from "@/lib/events/event-closure";
 import type { Event, Guest } from "@/lib/events/types";
@@ -9,8 +8,7 @@ import CampaignHistory from "./campaign-history";
 import CampaignMessage from "./campaign-message";
 import DateNoticePreview from "./date-notice-preview";
 import { useCampaigns } from "./use-campaigns";
-
-type CampaignMode = "compose" | "date_change" | "history";
+import CampaignToolbar, { type CampaignMode } from "./campaign-toolbar";
 
 export default function CampaignActions({
   event,
@@ -29,7 +27,6 @@ export default function CampaignActions({
     active,
   );
   const [mode, setMode] = useState<CampaignMode | null>(null);
-  const [kind, setKind] = useState<"broadcast" | "reminder">("broadcast");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -52,15 +49,14 @@ export default function CampaignActions({
   const dateNoticeLabel = dateChange?.locationChanged
     ? "Compartir la invitación actualizada"
     : "Avisar el cambio de fecha";
-  const sendingKind = mode === "date_change" ? "date_change" : kind;
-  const includesInvitation = sendingKind !== "broadcast";
+  const includesInvitation = mode === "date_change" || mode === "reminder";
   const count = includesInvitation ? invited : recipients.length;
   const history = mode === "history";
   const canSubmit =
     canSend &&
     count > 0 &&
     !busy &&
-    (sendingKind === "date_change"
+    (mode === "date_change"
       ? canSendDate
       : includesInvitation
         ? canRemind
@@ -69,7 +65,6 @@ export default function CampaignActions({
   function open(next: CampaignMode | null) {
     setError("");
     setQueued(false);
-    setKind("broadcast");
     setMode(next);
   }
 
@@ -79,15 +74,14 @@ export default function CampaignActions({
     setError("");
     try {
       await create({
-        kind: sendingKind,
+        kind: mode,
         text: includesInvitation ? "" : text.trim(),
         expected: count,
         ...(includesInvitation
           ? { startAt: event.startAt, timeZone: event.timeZone, revision }
           : {}),
       });
-      if (sendingKind === "broadcast") setText("");
-      setKind("broadcast");
+      if (mode === "broadcast") setText("");
       setQueued(true);
       setMode("history");
     } catch (failure) {
@@ -106,34 +100,12 @@ export default function CampaignActions({
           )}
         </p>
       )}
-      <div className="inbox-campaign-actions">
-        {canSend && recipients.length > 0 && (
-          <button
-            className="office-button inbox-new-message"
-            type="button"
-            aria-haspopup="dialog"
-            onClick={() => open("compose")}
-          >
-            <Icon name="lucide:square-pen" /> {i18n("Nuevo mensaje para todos")}
-          </button>
-        )}
-        {dateChange && canSendDate && (
-          <button
-            className="quiet-button"
-            type="button"
-            onClick={() => open("date_change")}
-          >
-            <Icon name="lucide:calendar-clock" /> {i18n(dateNoticeLabel)}
-          </button>
-        )}
-        <button
-          className="quiet-button"
-          type="button"
-          onClick={() => open("history")}
-        >
-          <Icon name="lucide:clock" /> {i18n("Historial de envíos")}
-        </button>
-      </div>
+      <CampaignToolbar
+        showBroadcast={canSend && recipients.length > 0}
+        showReminder={canRemind}
+        dateNotice={dateChange && canSendDate ? dateNoticeLabel : undefined}
+        onOpen={open}
+      />
       {mode && (
         <CampaignDialog
           busy={busy}
@@ -154,7 +126,7 @@ export default function CampaignActions({
                   label: i18n(
                     busy
                       ? "Preparando envío…"
-                      : sendingKind === "reminder"
+                      : mode === "reminder"
                         ? "Enviar recordatorio"
                         : includesInvitation
                           ? "Enviar aviso"
@@ -178,12 +150,11 @@ export default function CampaignActions({
               ) : (
                 <CampaignMessage
                   event={event}
-                  reminder={kind === "reminder"}
+                  reminder={mode === "reminder"}
                   canRemind={canRemind}
-                  onReminderChange={(reminder) => {
-                    setError("");
-                    setKind(reminder ? "reminder" : "broadcast");
-                  }}
+                  onReminderChange={(reminder) =>
+                    open(reminder ? "reminder" : "broadcast")
+                  }
                   text={text}
                   onTextChange={setText}
                   busy={busy}

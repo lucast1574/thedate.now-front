@@ -335,6 +335,7 @@
     gap: 8px;
   }
   .inbox-campaign-actions .inbox-new-message,
+  .inbox-campaign-actions .inbox-date-notice-action,
   .inbox-campaign-actions:not(:has(.quiet-button + .quiet-button))
     .quiet-button {
     grid-column: 1 / -1;
