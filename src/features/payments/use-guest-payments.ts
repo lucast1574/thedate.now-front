@@ -15,6 +15,7 @@ export function useGuestPayments(eventId: string, enabled: boolean) {
       i18n,
     );
     setPayments(list);
+    setError("");
     setLoading(false);
   }, [eventId, i18n]);
   useEffect(() => {
@@ -41,3 +42,5 @@ export function useGuestPayments(eventId: string, enabled: boolean) {
   }, [enabled, eventId, i18n]);
   return { payments, refresh, loading, error };
 }
+
+export type GuestPaymentLedger = ReturnType<typeof useGuestPayments>;

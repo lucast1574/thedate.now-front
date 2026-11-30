@@ -3,6 +3,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslator } from "@/lib/i18n/react";
 import type { Event, Guest } from "@/lib/events/types";
 import Icon from "@/components/icon";
+import { useGuestPayments } from "@/features/payments/use-guest-payments";
 import PaymentsWorkspace from "@/features/payments/payments-workspace";
 import MessagesWorkspace from "./messages-workspace";
 
@@ -24,6 +25,7 @@ export default function MessageCenter({
   const payments =
     canPayments &&
     (params.get("view") === "payments" || params.get("tab") === "payments");
+  const ledger = useGuestPayments(event.id, canPayments);
   const [openedPayments, setOpenedPayments] = useState(payments);
   useEffect(() => {
     if (params.get("tab") !== "payments") return;
@@ -100,6 +102,7 @@ export default function MessageCenter({
           event={event}
           guests={guests}
           canPayments={canPayments}
+          ledger={ledger}
           active={!payments}
           onGuestUpdated={onGuestUpdated}
         />
@@ -112,11 +115,7 @@ export default function MessageCenter({
           aria-labelledby={`${id}-payments`}
         >
           {(payments || openedPayments) && (
-            <PaymentsWorkspace
-              event={event}
-              guests={guests}
-              active={payments}
-            />
+            <PaymentsWorkspace event={event} guests={guests} ledger={ledger} />
           )}
         </div>
       )}

@@ -2,6 +2,9 @@
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useTranslator } from "@/lib/i18n/react";
+import type { GuestPaymentLedger } from "@/features/payments/use-guest-payments";
+import { admissionTotal } from "@/lib/events/admission";
+import { partySeats } from "@/lib/events/attendees";
 import type { Event, Guest } from "@/lib/events/types";
 import Alert from "@/components/alert";
 import Icon from "@/components/icon";
@@ -14,12 +17,14 @@ export default function MessagesWorkspace({
   event,
   guests,
   canPayments,
+  ledger,
   onGuestUpdated,
   active = true,
 }: {
   event: Event;
   guests: Guest[];
   canPayments: boolean;
+  ledger: GuestPaymentLedger;
   onGuestUpdated: () => Promise<void>;
   active?: boolean;
 }) {
@@ -29,6 +34,23 @@ export default function MessagesWorkspace({
   const now = useClock();
   const selected = guests.find((g) => g.id === inbox.guestId);
   const [drafts, setDrafts] = useState<Record<string, string>>({});
+  const paymentDue = new Set<string>();
+  const admission = event.admission;
+  if (canPayments && admission?.enabled && !ledger.loading && !ledger.error) {
+    const paidByGuest = new Map<string, number>();
+    for (const { guestId, amountCents } of ledger.payments) {
+      paidByGuest.set(guestId, (paidByGuest.get(guestId) ?? 0) + amountCents);
+    }
+    for (const guest of guests) {
+      if (
+        guest.response === "going" &&
+        admissionTotal(admission, partySeats(guest)) >
+          (paidByGuest.get(guest.id) ?? 0)
+      ) {
+        paymentDue.add(guest.id);
+      }
+    }
+  }
   return (
     <div className="messages-workspace">
       <Alert>{inbox.error}</Alert>
@@ -53,6 +75,7 @@ export default function MessagesWorkspace({
         <ConversationList
           guests={guests}
           conversations={inbox.conversations}
+          paymentDue={paymentDue}
           loading={inbox.loading}
           selectedId={selected?.id}
           onSelect={inbox.select}
@@ -65,6 +88,7 @@ export default function MessagesWorkspace({
             guest={selected}
             inbox={inbox}
             canPayments={canPayments}
+            ledger={ledger}
             active={active}
             text={drafts[selected.id] ?? ""}
             onTextChange={(value) =>

@@ -5,7 +5,7 @@ import type { Event, Guest } from "@/lib/events/types";
 import { fullName, responseLabel } from "@/lib/events/attendees";
 import ConversationAttendance from "./conversation-attendance";
 import PaymentForm from "@/features/payments/payment-form";
-import { useGuestPayments } from "@/features/payments/use-guest-payments";
+import type { GuestPaymentLedger } from "@/features/payments/use-guest-payments";
 import MessageMedia from "./message-media";
 import ConversationSync from "./conversation-sync";
 import ConversationComposer from "./conversation-composer";
@@ -18,6 +18,7 @@ export default function ConversationPanel({
   guest,
   inbox,
   canPayments,
+  ledger,
   onGuestUpdated,
   active = true,
   text,
@@ -27,6 +28,7 @@ export default function ConversationPanel({
   guest: Guest;
   inbox: ReturnType<typeof useInbox>;
   canPayments: boolean;
+  ledger: GuestPaymentLedger;
   onGuestUpdated: () => Promise<void>;
   active?: boolean;
   text: string;
@@ -34,7 +36,6 @@ export default function ConversationPanel({
 }) {
   const i18n = useTranslator(),
     [receipt, setReceipt] = useState<InboxMessage | null>(null);
-  const ledger = useGuestPayments(event.id, canPayments && active);
   const now = useClock();
   const current = inbox.conversations.find((c) => c.guestId === guest.id);
   const thread = useThreadScroll(inbox.messages, active && !receipt);

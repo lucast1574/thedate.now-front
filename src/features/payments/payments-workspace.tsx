@@ -6,23 +6,19 @@ import type { Event, Guest } from "@/lib/events/types";
 import { fullName, partySeats } from "@/lib/events/attendees";
 import { admissionMoney, admissionTotal } from "@/lib/events/admission";
 import Alert from "@/components/alert";
-import { useGuestPayments } from "./use-guest-payments";
+import type { GuestPaymentLedger } from "./use-guest-payments";
 import PaymentForm from "./payment-form";
 import PaymentGuests from "./payment-guests";
 export default function PaymentsWorkspace({
   event,
   guests,
-  active = true,
+  ledger,
 }: {
   event: Event;
   guests: Guest[];
-  active?: boolean;
+  ledger: GuestPaymentLedger;
 }) {
-  const i18n = useTranslator(),
-    ledger = useGuestPayments(
-      event.id,
-      Boolean(event.admission?.enabled && active),
-    );
+  const i18n = useTranslator();
   const [guest, setGuest] = useState<Guest | null>(null);
   const admission = event.admission;
   if (event.kind !== "general") return null;

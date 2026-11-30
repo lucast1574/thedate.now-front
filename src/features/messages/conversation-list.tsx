@@ -10,6 +10,7 @@ import ConversationRow from "./conversation-row";
 export default function ConversationList({
   guests,
   conversations,
+  paymentDue,
   loading,
   selectedId,
   onSelect,
@@ -17,6 +18,7 @@ export default function ConversationList({
 }: {
   guests: Guest[];
   conversations: Conversation[];
+  paymentDue: ReadonlySet<string>;
   loading: boolean;
   selectedId?: string;
   onSelect: (id: string) => void;
@@ -119,6 +121,7 @@ export default function ConversationList({
             key={guest.id}
             guest={guest}
             conversation={conversation}
+            paymentDue={paymentDue.has(guest.id)}
             selected={guest.id === selectedId}
             onSelect={() => onSelect(guest.id)}
             now={now}

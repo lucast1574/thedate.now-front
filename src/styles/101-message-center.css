@@ -120,6 +120,10 @@
   align-items: center;
   gap: 16px;
 }
+.inbox-list > button > .conversation-labels {
+  justify-content: flex-start;
+  gap: 4px 8px;
+}
 .inbox-list .conversation-status {
   display: inline-flex;
   align-items: center;
@@ -131,6 +135,11 @@
 .conversation-status.is-pending {
   color: var(--ui-accent);
   background: var(--ui-soft);
+}
+.conversation-status.is-payment-due {
+  color: var(--ui-ink);
+  background: var(--ui-background);
+  border: 1px solid var(--ui-border);
 }
 .conversation-status.is-attended {
   color: var(--ui-muted);
