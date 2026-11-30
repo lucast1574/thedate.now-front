@@ -80,9 +80,6 @@
 .messages-workspace textarea:focus-visible {
   text-decoration: none;
 }
-.office .inbox-campaign-body textarea:focus-visible {
-  border-color: var(--ui-border);
-}
 .office label.message-center-search {
   display: flex;
   flex-direction: row;
@@ -141,17 +138,20 @@
 .inbox-campaign-actions,
 .inbox-event-title {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
 .inbox-event-title {
+  align-items: center;
   margin: 0;
   font-weight: 600;
 }
-.inbox-campaign-actions button,
-.inbox-new-message {
+.messages-workspace .inbox-campaign-actions button {
   min-height: 44px;
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -159,14 +159,12 @@
   touch-action: manipulation;
 }
 .inbox-campaign-actions .ui-icon,
-.inbox-new-message .ui-icon,
 .inbox-event-title .ui-icon {
   width: 17px;
   height: 17px;
   flex-shrink: 0;
 }
 .inbox-campaign-body,
-.inbox-campaign-body label,
 .inbox-date-change,
 .inbox-campaign-history {
   display: grid;
@@ -205,26 +203,157 @@
 .inbox-campaign-history li p {
   white-space: pre-wrap;
 }
-.inbox-campaign-body > .action-row {
+
+.account-confirmation:has(.inbox-campaign-body) {
+  width: min(580px, calc(100vw - 24px));
+}
+.account-confirmation:has(.inbox-campaign-body) h2 {
+  margin-bottom: 16px;
+}
+.inbox-campaign-audience,
+.inbox-campaign-queued {
   display: flex;
-  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--ui-soft);
+}
+.inbox-campaign-audience strong {
+  display: block;
+  overflow-wrap: anywhere;
+}
+.inbox-campaign-audience p,
+.inbox-campaign-body small {
+  color: var(--ui-muted);
+  font-size: 13px;
+}
+.inbox-campaign-audience p {
+  margin: 2px 0 0;
+}
+.inbox-campaign-body .ui-icon {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+.inbox-campaign-audience > .ui-icon,
+.inbox-campaign-queued > .ui-icon {
+  color: var(--ui-accent);
+}
+.inbox-campaign-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  background: var(--ui-background);
+  border-radius: 10px;
+}
+.office .inbox-campaign-options label {
+  position: relative;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: start;
+  cursor: pointer;
+}
+.inbox-campaign-options input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.office .inbox-campaign-options label:has(input:checked) {
+  background: var(--ui-surface);
+  color: var(--ui-accent);
+}
+.office
+  .inbox-campaign-options
+  button:is(:hover, :focus-visible):not(:disabled) {
+  outline: none;
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+.office .inbox-campaign-options label:has(input:disabled) {
+  cursor: default;
+  opacity: 0.65;
+}
+.office .inbox-campaign-message {
+  display: grid;
+  gap: 8px;
+}
+.inbox-campaign-message > span {
+  display: flex;
   justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.inbox-campaign-message small {
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
+.office .inbox-campaign-message textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+.office .inbox-campaign-message textarea:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--ui-border);
+  background: var(--ui-soft);
+}
+.inbox-campaign-footer {
+  display: flex;
+  justify-content: flex-end;
   flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ui-border);
+}
+.inbox-campaign-footer button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
 }
 @media (max-width: 640px) {
   .inbox-campaign-actions {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
+    gap: 8px;
+  }
+  .inbox-campaign-actions .inbox-new-message,
+  .inbox-campaign-actions:not(:has(.quiet-button + .quiet-button))
+    .quiet-button {
+    grid-column: 1 / -1;
   }
   .messages-workspace .inbox-campaign-actions button {
-    padding: 10px 8px;
+    padding: 10px;
     line-height: 1.3;
     font-size: 13px;
   }
-  .inbox-campaign-actions .office-button {
+  .inbox-campaign-footer {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .office .inbox-campaign-footer button {
+    padding-inline: 12px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .inbox-campaign-footer button:only-child {
     grid-column: 1 / -1;
-    grid-row: 2;
   }
 }
 .inbox-thread {

@@ -1,79 +1,94 @@
 import { useState } from "react";
-import ConfirmationDialog from "@/components/confirmation-dialog";
 import Icon from "@/components/icon";
 import Alert from "@/components/alert";
 import { eventReadOnly } from "@/lib/events/event-closure";
 import type { Event, Guest } from "@/lib/events/types";
 import { useTranslator } from "@/lib/i18n/react";
+import CampaignDialog from "./campaign-dialog";
 import CampaignHistory from "./campaign-history";
+import CampaignMessage from "./campaign-message";
 import DateNoticePreview from "./date-notice-preview";
 import { useCampaigns } from "./use-campaigns";
 
-type Mode = "broadcast" | "date_change" | "history";
+type CampaignMode = "compose" | "date_change" | "history";
 
 export default function CampaignActions({
   event,
   guests,
   active,
+  now,
 }: {
   event: Event;
   guests: Guest[];
   active: boolean;
+  now: number;
 }) {
   const i18n = useTranslator();
   const { campaigns, loaded, loadError, create } = useCampaigns(
     event.id,
     active,
   );
-  const [mode, setMode] = useState<Mode | null>(null);
+  const [mode, setMode] = useState<CampaignMode | null>(null);
+  const [kind, setKind] = useState<"broadcast" | "reminder">("broadcast");
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [queued, setQueued] = useState(false);
   const dateChange = event.dateChange;
-  const eligible = guests.filter((guest) => Boolean(guest.phone));
-  const invited = eligible.filter((guest) => Boolean(guest.sentAt)).length;
-  const canSend = !eventReadOnly(event);
-  const canSendDate =
-    canSend &&
-    Boolean(event.publishedAt) &&
-    invited > 0 &&
-    !event.dateNoticePendingAt;
+  const canSend = !eventReadOnly(event, now);
+  const recipients = guests.filter(
+    (guest) => guest.phone && guest.sendState !== "removing",
+  );
+  const invited = recipients.filter((guest) => guest.sentAt).length;
+  const validDate = Number.isFinite(Date.parse(event.startAt));
+  const canRemind =
+    canSend && validDate && Boolean(event.publishedAt) && invited > 0;
   const revision = dateChange?.revision ?? 0;
   const notified = campaigns.some(
     (item) => item.kind === "date_change" && (item.revision ?? 0) === revision,
   );
+  const canSendDate =
+    canRemind && loaded && !event.dateNoticePendingAt && !notified;
   const dateNoticeLabel = dateChange?.locationChanged
     ? "Compartir la invitación actualizada"
-    : dateChange
-      ? "Avisar el cambio de fecha"
-      : "Compartir fecha e invitación";
-  const date = mode === "date_change";
-  const count = date ? invited : eligible.length;
+    : "Avisar el cambio de fecha";
+  const sendingKind = mode === "date_change" ? "date_change" : kind;
+  const includesInvitation = sendingKind !== "broadcast";
+  const count = includesInvitation ? invited : recipients.length;
+  const history = mode === "history";
+  const canSubmit =
+    canSend &&
+    count > 0 &&
+    !busy &&
+    (sendingKind === "date_change"
+      ? canSendDate
+      : includesInvitation
+        ? canRemind
+        : Boolean(text.trim()));
 
-  function open(next: Mode | null) {
+  function open(next: CampaignMode | null) {
     setError("");
+    setQueued(false);
+    setKind("broadcast");
     setMode(next);
   }
 
   async function send() {
-    if (busy || !mode || mode === "history") return;
-    const content = date ? "" : text.trim();
+    if (!mode || history || !canSubmit) return;
     setBusy(true);
     setError("");
     try {
       await create({
-        kind: mode,
-        text: content,
+        kind: sendingKind,
+        text: includesInvitation ? "" : text.trim(),
         expected: count,
-        ...(date
-          ? {
-              startAt: event.startAt,
-              timeZone: event.timeZone,
-              revision,
-            }
+        ...(includesInvitation
+          ? { startAt: event.startAt, timeZone: event.timeZone, revision }
           : {}),
       });
-      if (!date) setText("");
+      if (sendingKind === "broadcast") setText("");
+      setKind("broadcast");
+      setQueued(true);
       setMode("history");
     } catch (failure) {
       setError((failure as Error).message);
@@ -92,18 +107,19 @@ export default function CampaignActions({
         </p>
       )}
       <div className="inbox-campaign-actions">
-        {canSend && eligible.length > 0 && (
+        {canSend && recipients.length > 0 && (
           <button
-            className="quiet-button"
+            className="office-button inbox-new-message"
             type="button"
-            onClick={() => open("broadcast")}
+            aria-haspopup="dialog"
+            onClick={() => open("compose")}
           >
-            <Icon name="lucide:send" /> {i18n("Enviar a todos")}
+            <Icon name="lucide:square-pen" /> {i18n("Nuevo mensaje para todos")}
           </button>
         )}
-        {canSendDate && loaded && !notified && (
+        {dateChange && canSendDate && (
           <button
-            className={dateChange ? "office-button" : "quiet-button"}
+            className="quiet-button"
             type="button"
             onClick={() => open("date_change")}
           >
@@ -119,86 +135,68 @@ export default function CampaignActions({
         </button>
       </div>
       {mode && (
-        <ConfirmationDialog
+        <CampaignDialog
           busy={busy}
           onClose={() => open(null)}
           title={i18n(
-            mode === "history"
+            history
               ? "Historial de envíos"
-              : date
+              : mode === "date_change"
                 ? dateNoticeLabel
-                : "Enviar a todos",
+                : "Nuevo mensaje para todos",
           )}
+          audience={history ? undefined : { eventTitle: event.title, count }}
+          submit={
+            history
+              ? undefined
+              : {
+                  enabled: canSubmit,
+                  label: i18n(
+                    busy
+                      ? "Preparando envío…"
+                      : sendingKind === "reminder"
+                        ? "Enviar recordatorio"
+                        : includesInvitation
+                          ? "Enviar aviso"
+                          : "Confirmar envío",
+                  ),
+                  onClick: () => void send(),
+                }
+          }
         >
-          <div className="inbox-campaign-body">
-            <strong>{event.title}</strong>
-            {mode === "history" ? (
-              <CampaignHistory
-                campaigns={campaigns}
-                loaded={loaded}
-                error={loadError}
-              />
-            ) : (
-              <>
-                <p>
-                  {i18n(
-                    "Se enviará por WhatsApp en chats privados a {v0} invitados.",
-                    { v0: String(count) },
-                  )}
-                </p>
-                {date ? (
-                  <DateNoticePreview event={event} />
-                ) : (
-                  <label>
-                    {i18n("Mensaje de WhatsApp")}
-                    <textarea
-                      name="message"
-                      autoComplete="off"
-                      value={text}
-                      onChange={(event) => setText(event.target.value)}
-                      maxLength={4000}
-                      rows={5}
-                      disabled={busy}
-                    />
-                  </label>
-                )}
-                {date && !count && (
-                  <p>{i18n("Todavía nadie recibió la invitación.")}</p>
-                )}
-                {date && notified && (
-                  <p>{i18n("Este aviso ya está en el historial de envíos.")}</p>
-                )}
-                <Alert>{error}</Alert>
-              </>
-            )}
-            <div className="action-row">
-              <button
-                className="quiet-button"
-                type="button"
-                data-dialog-cancel
-                disabled={busy}
-                onClick={() => open(null)}
-              >
-                {i18n(mode === "history" ? "Cerrar" : "Cancelar")}
-              </button>
-              {mode !== "history" && (
-                <button
-                  className="office-button"
-                  type="button"
-                  disabled={
-                    busy ||
-                    !canSend ||
-                    !count ||
-                    (date ? !canSendDate || notified : !text.trim())
-                  }
-                  onClick={() => void send()}
-                >
-                  {i18n(busy ? "Preparando envío…" : "Confirmar envío")}
-                </button>
+          {history ? (
+            <CampaignHistory
+              campaigns={campaigns}
+              loaded={loaded}
+              error={loadError}
+              queued={queued}
+            />
+          ) : (
+            <>
+              {mode === "date_change" ? (
+                <DateNoticePreview event={event} />
+              ) : (
+                <CampaignMessage
+                  event={event}
+                  reminder={kind === "reminder"}
+                  canRemind={canRemind}
+                  onReminderChange={(reminder) => {
+                    setError("");
+                    setKind(reminder ? "reminder" : "broadcast");
+                  }}
+                  text={text}
+                  onTextChange={setText}
+                  busy={busy}
+                />
               )}
-            </div>
-          </div>
-        </ConfirmationDialog>
+              {error && (
+                <div role="alert">
+                  <Alert>{error}</Alert>
+                </div>
+              )}
+            </>
+          )}
+        </CampaignDialog>
       )}
     </>
   );

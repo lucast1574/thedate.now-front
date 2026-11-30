@@ -43,7 +43,12 @@ export default function MessagesWorkspace({
           })}
         </span>
       </div>
-      <CampaignActions event={event} guests={guests} active={active} />
+      <CampaignActions
+        event={event}
+        guests={guests}
+        active={active}
+        now={now}
+      />
       <div className={`inbox-layout ${selected ? "has-conversation" : ""}`}>
         <ConversationList
           guests={guests}
@@ -51,7 +56,6 @@ export default function MessagesWorkspace({
           loading={inbox.loading}
           selectedId={selected?.id}
           onSelect={inbox.select}
-          canStart={guests.some((guest) => Boolean(guest.phone))}
           now={now}
         />
         {selected ? (
@@ -74,7 +78,7 @@ export default function MessagesWorkspace({
             <h2>{i18n("Elige una conversación")}</h2>
             <p>
               {i18n(
-                "Abre un chat o inicia un mensaje con cualquier invitado de este evento.",
+                "Busca un invitado para consultar su conversación o escribirle.",
               )}
             </p>
           </div>

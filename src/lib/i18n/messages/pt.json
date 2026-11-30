@@ -2548,5 +2548,16 @@
   "Quienes ya recibieron la invitación recibirán por WhatsApp el enlace actualizado y una nueva encuesta. Su respuesta volverá a Pendiente.": "Quem já recebeu o convite receberá pelo WhatsApp o link atualizado e uma nova enquete. A resposta voltará para Pendente.",
   "Guardar y reenviar": "Salvar e reenviar",
   "Compartir la invitación actualizada": "Compartilhar o convite atualizado",
-  "El reenvío de la invitación se está preparando automáticamente.": "O reenvio do convite está sendo preparado automaticamente."
+  "El reenvío de la invitación se está preparando automáticamente.": "O reenvio do convite está sendo preparado automaticamente.",
+  "Nuevo mensaje para todos": "Nova mensagem para todos",
+  "Tipo de mensaje": "Tipo de mensagem",
+  "Mensaje personalizado": "Mensagem personalizada",
+  "Recordatorio del evento": "Lembrete do evento",
+  "Escribe tu mensaje para los invitados…": "Escreva sua mensagem para os convidados…",
+  "Busca un invitado para consultar su conversación o escribirle.": "Busque um convidado para ver a conversa ou enviar uma mensagem.",
+  "Envío en cola. Puedes seguir su progreso aquí.": "Envio na fila. Você pode acompanhar o progresso aqui.",
+  "Enviar aviso": "Enviar aviso",
+  "Te recordamos que nuestra celebración será el {v0}. Abre tu invitación para ver los detalles.": "Lembramos que nossa celebração será em {v0}. Abra seu convite para ver os detalhes.",
+  "Se enviará por WhatsApp a 1 invitado en un chat privado.": "Será enviada para 1 convidado em uma conversa privada no WhatsApp.",
+  "Enviar recordatorio": "Enviar lembrete"
 }
