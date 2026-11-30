@@ -75,10 +75,6 @@
   color: var(--ui-muted);
   font-size: 12px;
 }
-.inbox-new {
-  color: var(--ui-accent) !important;
-  font-weight: 600;
-}
 .inbox-conversation {
   border: 1px solid var(--ui-border);
   border-radius: 16px;

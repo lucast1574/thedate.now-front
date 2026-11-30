@@ -120,28 +120,55 @@
   align-items: center;
   gap: 16px;
 }
-.inbox-list > button > .conversation-labels {
-  justify-content: flex-start;
-  gap: 4px 8px;
+.inbox-list > button > .conversation-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 4px 10px;
 }
-.inbox-list .conversation-status {
+.conversation-heading strong {
+  overflow-wrap: anywhere;
+}
+.conversation-context {
+  display: grid;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+  line-height: 1.3;
+}
+.inbox-list .conversation-context small {
+  font-size: 11px;
+}
+.inbox-list .conversation-attention {
   display: inline-flex;
   align-items: center;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 11px;
-  font-weight: 600;
-}
-.conversation-status.is-pending {
+  gap: 5px;
   color: var(--ui-accent);
-  background: var(--ui-soft);
+  font-weight: 700;
 }
-.conversation-status.is-payment-due {
+.conversation-attention::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  flex: 0 0 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.inbox-list > button > .conversation-labels {
+  justify-content: flex-start;
+  gap: 4px 10px;
+}
+.inbox-list .conversation-payment {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--ui-ink);
-  background: var(--ui-background);
-  border: 1px solid var(--ui-border);
+  font-size: 11px;
 }
-.conversation-status.is-attended {
+.conversation-payment .ui-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
   color: var(--ui-muted);
 }
 .inbox-campaign-actions,

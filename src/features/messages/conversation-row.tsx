@@ -1,3 +1,4 @@
+import Icon from "@/components/icon";
 import { useTranslator } from "@/lib/i18n/react";
 import { fullName, responseLabel } from "@/lib/events/attendees";
 import type { Guest } from "@/lib/events/types";
@@ -19,6 +20,9 @@ export default function ConversationRow({
   now: number;
 }) {
   const i18n = useTranslator();
+  const hasIncoming =
+    conversation.hasIncoming ?? conversation.last.direction === "in";
+  const needsAttention = conversation.unread || conversation.pending;
   return (
     <button
       type="button"
@@ -26,35 +30,37 @@ export default function ConversationRow({
       aria-pressed={selected}
       onClick={onSelect}
     >
-      <span>
+      <span className="conversation-heading">
         <strong>{fullName(guest)}</strong>
-        <time dateTime={conversation.last.createdAt}>
-          {new Date(conversation.last.createdAt).toLocaleDateString(
-            i18n.locale,
+        <span className="conversation-context">
+          <time dateTime={conversation.last.createdAt}>
+            {new Date(conversation.last.createdAt).toLocaleDateString(
+              i18n.locale,
+            )}
+          </time>
+          {(hasIncoming || conversation.unread) && (
+            <small
+              className={needsAttention ? "conversation-attention" : undefined}
+            >
+              {i18n(
+                conversation.unread
+                  ? "Nuevo"
+                  : conversation.pending
+                    ? "Por atender"
+                    : "Atendido",
+              )}
+            </small>
           )}
-        </time>
+        </span>
       </span>
       <p>{conversation.last.text || i18n("Adjunto recibido")}</p>
       <span className="conversation-labels">
         <small>{responseLabel(guest, now, i18n)}</small>
         {paymentDue && (
-          <small className="conversation-status is-payment-due">
-            {i18n("Pendiente de pago")}
+          <small className="conversation-payment">
+            <Icon name="lucide:banknote" />
+            {i18n("Pago pendiente")}
           </small>
-        )}
-        {conversation.unread ? (
-          <small className="inbox-new">{i18n("Nuevo")}</small>
-        ) : (
-          (conversation.hasIncoming ??
-            conversation.last.direction === "in") && (
-            <small
-              className={`conversation-status ${conversation.pending ? "is-pending" : "is-attended"}`}
-            >
-              {conversation.pending
-                ? i18n("Pendiente de atender")
-                : i18n("Atendido")}
-            </small>
-          )
         )}
       </span>
     </button>
