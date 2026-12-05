@@ -21,7 +21,7 @@ export type Conversation = {
 export type MessagePage = { messages: InboxMessage[]; hasMore: boolean };
 export type MessageCampaign = {
   id: string;
-  kind: "broadcast" | "date_change" | "reminder";
+  kind: "broadcast" | "date_change" | "reminder" | "thank_you";
   revision?: number;
   text: string;
   createdAt: string;

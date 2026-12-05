@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { useEffect } from "react";
 import Icon from "@/components/icon";
+import { useClock } from "@/components/use-clock";
+import { eventReadOnly } from "@/lib/events/event-closure";
 import { hasInvitationCourtesy } from "@/lib/events/courtesy";
 import { galleryEvents } from "@/lib/events/studio-gallery";
 import type { Event, Kind, User } from "@/lib/events/types";
@@ -28,10 +31,24 @@ export default function EventGallery({
   const lastOpened = useEventRecency(user.id, portal);
   const all = galleryEvents(events, user, portal, lastOpened);
   const pending = all.filter((e) => !e.isDemo && e.paymentStatus !== "paid");
-  const items = all.filter((e) => e.isDemo || e.paymentStatus === "paid");
+  const now = useClock(30_000);
+  const finished = all.filter(
+    (event) => event.paymentStatus === "paid" && eventReadOnly(event, now),
+  );
+  const items = all.filter(
+    (event) =>
+      event.isDemo ||
+      (event.paymentStatus === "paid" && !eventReadOnly(event, now)),
+  );
   const wedding = portal === "wedding";
   const canCreate = !user.sharedAccessOnly;
-  const count = items.length;
+  const count = items.length + finished.length;
+  const hasPast = finished.length > 0;
+  useEffect(() => {
+    if (!loading && hasPast && window.location.hash === "#eventos-pasados") {
+      document.getElementById("eventos-pasados")?.scrollIntoView();
+    }
+  }, [loading, hasPast]);
 
   return (
     <section className="workspace-gallery">
@@ -75,19 +92,33 @@ export default function EventGallery({
       )}
       {hasInvitationCourtesy(events, user.id) && <CourtesyNotice />}
       {!loading &&
-        (count ? (
+        (items.length ? (
           <div className="invitation-grid">
             {items.map((event) => (
               <EventGalleryCard key={event.id} event={event} user={user} />
             ))}
           </div>
-        ) : (
+        ) : !finished.length ? (
           <p className="gallery-empty">
             {canCreate
               ? i18n("Crea tu primera invitación para empezar.")
               : i18n("Por ahora no tienes eventos compartidos.")}
           </p>
-        ))}
+        ) : null)}
+      {!loading && finished.length > 0 && (
+        <section
+          id="eventos-pasados"
+          className="gallery-past"
+          aria-labelledby="past-events-title"
+        >
+          <h2 id="past-events-title">{i18n("Eventos pasados")}</h2>
+          <div className="invitation-grid">
+            {finished.map((event) => (
+              <EventGalleryCard key={event.id} event={event} user={user} />
+            ))}
+          </div>
+        </section>
+      )}
       {canCreate && user.role === "user" && (
         <ProfessionalUpgrade wedding={wedding} onUpgrade={onUpgrade} />
       )}

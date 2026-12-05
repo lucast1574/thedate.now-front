@@ -1,5 +1,4 @@
 import { useTranslator } from "@/lib/i18n/react";
-import ManagerRecords from "./manager-records";
 import MessageCenter from "@/features/messages/message-center";
 import InvitationDelivery from "./invitation-delivery";
 import GuestWorkspace from "./guest-workspace";
@@ -29,7 +28,7 @@ export default function ManagerTools({
         onGuestUpdated={manager.refresh}
       />
     );
-  if (manager.readOnly) return <ManagerRecords manager={manager} tab={tab} />;
+
   return (
     <>
       {tab === "guests" && (

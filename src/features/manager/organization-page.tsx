@@ -6,7 +6,6 @@ import { useSearchParams, useRouter } from "next/navigation";
 import AccountShell from "@/features/account/account-shell";
 import { api } from "@/lib/api/client";
 import type { Event, User } from "@/lib/events/types";
-import { eventReadOnly } from "@/lib/events/event-closure";
 import {
   organizationEvents,
   organizationEventHref,
@@ -52,7 +51,7 @@ function OrganizationTools({
   }, [wedding, user, i18n]);
   const selected =
     events.find((e) => e.id === (params.get("event") || lastOpened)) ||
-    (events.length === 1 && !eventReadOnly(events[0]) ? events[0] : undefined);
+    (events.length === 1 ? events[0] : undefined);
   useEffect(() => {
     if (selected?.paymentStatus === "paid")
       router.replace(organizationEventHref(selected, tool));

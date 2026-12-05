@@ -31,7 +31,11 @@ export function organizationEventDate(
 }
 
 export function organizationEventHref(event: Event, tool: string) {
+  if (eventReadOnly(event)) {
+    const tab = tool === "messages" ? "invitation" : tool;
+    return `/editor/${encodeURIComponent(event.id)}?tab=${tab}`;
+  }
   if (tool === "payments")
     return `/manager/${encodeURIComponent(event.id)}?tab=messages&view=payments`;
-  return `/${eventReadOnly(event) && tool !== "messages" && tool !== "payments" ? "editor" : "manager"}/${encodeURIComponent(event.id)}?tab=${tool}`;
+  return `/manager/${encodeURIComponent(event.id)}?tab=${tool}`;
 }

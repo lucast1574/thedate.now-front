@@ -170,7 +170,7 @@ test("manager uses the sidebar switcher and guards unsaved seating changes", () 
   }
 });
 
-test("a completed event without a prior selection returns to My invitations in both products", () => {
+test("a single completed event opens the requested record in both products", () => {
   for (const kind of ["general", "wedding"])
     for (const tool of ["guests", "tables", "gifts"]) {
       const events = [
@@ -209,12 +209,9 @@ test("a completed event without a prior selection returns to My invitations in b
           googleEnabled: false,
         }),
       );
-      assert.deepEqual(redirects, ["/"]);
+      assert.deepEqual(redirects, [`/editor/one?tab=${tool}`]);
       assert.doesNotMatch(markup, /organization-event-card/);
 
-      assert.doesNotMatch(
-        markup,
-        /Abriendo tu evento|Gestionar invitados|Organizar mesas/,
-      );
+      assert.doesNotMatch(markup, /Gestionar invitados|Organizar mesas/);
     }
 });

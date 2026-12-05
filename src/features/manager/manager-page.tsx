@@ -74,15 +74,8 @@ function ManagerWorkspace({ id }: { id: string }) {
         </Link>
       </main>
     );
-  if (manager.readOnly && user && tab !== "messages")
-    return (
-      <InvitationRecord
-        key={`${event.id}-${tab}`}
-        event={event}
-        user={user}
-        initialTab={tab}
-      />
-    );
+  if (manager.readOnly && user)
+    return <InvitationRecord key={event.id} event={event} user={user} />;
   const allowed = event.paymentStatus === "paid" && !event.isDemo;
   const guard = () =>
     !dirty ||

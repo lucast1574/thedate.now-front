@@ -77,7 +77,11 @@ export function useManager(id: string) {
         setEvents(list);
         setEvent(found);
         setUser(current);
-        if (!found.isDemo && found.paymentStatus === "paid") {
+        if (
+          !found.isDemo &&
+          found.paymentStatus === "paid" &&
+          !eventReadOnly(found)
+        ) {
           await refresh().catch((failure: Error) => {
             if (active) setRefreshError(failure.message);
           });

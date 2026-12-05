@@ -5,6 +5,7 @@ import { useTranslator } from "@/lib/i18n/react";
 import type { Event, Guest } from "@/lib/events/types";
 import { fullName, partySeats } from "@/lib/events/attendees";
 import { admissionMoney, admissionTotal } from "@/lib/events/admission";
+import { eventReadOnly } from "@/lib/events/event-closure";
 import Alert from "@/components/alert";
 import type { GuestPaymentLedger } from "./use-guest-payments";
 import PaymentForm from "./payment-form";
@@ -21,6 +22,7 @@ export default function PaymentsWorkspace({
   const i18n = useTranslator();
   const [guest, setGuest] = useState<Guest | null>(null);
   const admission = event.admission;
+  const closed = eventReadOnly(event);
   if (event.kind !== "general") return null;
   if (!admission?.enabled)
     return (
@@ -60,7 +62,9 @@ export default function PaymentsWorkspace({
       </dl>
       <p>
         {i18n(
-          "Registra cada pago después de verificar el ingreso. Puedes vincularlo al comprobante de una conversación.",
+          closed
+            ? "Registra cada pago después de verificar el ingreso."
+            : "Registra cada pago después de verificar el ingreso. Puedes vincularlo al comprobante de una conversación.",
         )}
       </p>
       {guest && (
@@ -115,11 +119,13 @@ export default function PaymentsWorkspace({
                       : i18n("Registro manual")}
                   </small>
                 </div>
-                <Link
-                  href={`/manager/${event.id}?tab=messages&guest=${payment.guestId}`}
-                >
-                  {i18n("Ver conversación")}
-                </Link>
+                {!closed && (
+                  <Link
+                    href={`/manager/${event.id}?tab=messages&guest=${payment.guestId}`}
+                  >
+                    {i18n("Ver conversación")}
+                  </Link>
+                )}
               </article>
             ))}
         </section>

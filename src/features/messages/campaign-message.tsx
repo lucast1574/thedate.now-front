@@ -68,23 +68,42 @@ export default function CampaignMessage({
           </small>
         </div>
       ) : (
-        <label className="inbox-campaign-message">
-          <span>
-            {i18n("Mensaje de WhatsApp")}
-            <small>{text.length} / 4000</small>
-          </span>
-          <textarea
-            name="message"
-            autoComplete="off"
-            placeholder={i18n("Escribe tu mensaje para los invitados…")}
-            value={text}
-            onChange={(event) => onTextChange(event.target.value)}
-            maxLength={4000}
-            rows={5}
-            disabled={busy}
-          />
-        </label>
+        <CampaignMessageText
+          text={text}
+          onTextChange={onTextChange}
+          busy={busy}
+        />
       )}
     </>
+  );
+}
+
+export function CampaignMessageText({
+  text,
+  onTextChange,
+  busy,
+}: {
+  text: string;
+  onTextChange: (text: string) => void;
+  busy: boolean;
+}) {
+  const i18n = useTranslator();
+  return (
+    <label className="inbox-campaign-message">
+      <span>
+        {i18n("Mensaje de WhatsApp")}
+        <small>{text.length} / 4000</small>
+      </span>
+      <textarea
+        name="message"
+        autoComplete="off"
+        placeholder={i18n("Escribe tu mensaje para los invitados…")}
+        value={text}
+        onChange={(event) => onTextChange(event.target.value)}
+        maxLength={4000}
+        rows={5}
+        disabled={busy}
+      />
+    </label>
   );
 }

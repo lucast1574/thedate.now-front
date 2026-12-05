@@ -162,3 +162,82 @@
     justify-content: center;
   }
 }
+
+.event-thank-you {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  margin-bottom: 24px;
+  padding: 16px;
+  border: 1px solid var(--ui-border);
+  border-radius: 12px;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+}
+.event-thank-you-copy {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 0;
+}
+.event-thank-you-icon {
+  display: grid;
+  flex: 0 0 36px;
+  height: 36px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--ui-soft);
+  color: var(--ui-accent);
+}
+.event-thank-you-icon .ui-icon,
+.event-thank-you > button .ui-icon {
+  width: 16px;
+  height: 16px;
+}
+.event-thank-you h2 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 650;
+}
+.event-thank-you p {
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.event-thank-you > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.event-thank-you button:focus-visible,
+.event-thank-you .account-confirmation button:focus-visible {
+  outline: none;
+  box-shadow: none;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 540px) {
+  .event-thank-you > button {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .event-thank-you-icon,
+  .event-thank-you .account-confirmation[open] > .account-confirmation-body {
+    animation: event-thank-you-enter 190ms ease-out both;
+  }
+}
+@keyframes event-thank-you-enter {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

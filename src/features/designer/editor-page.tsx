@@ -9,7 +9,6 @@ import { useEventRecency } from "@/features/studio/use-event-recency";
 import { api } from "@/lib/api/client";
 import type { Event, User } from "@/lib/events/types";
 import { useEventReadOnly } from "@/features/studio/use-event-read-only";
-import { recordTab } from "@/features/manager/records/event-record-details";
 import InvitationRecord from "./invitation-record";
 import InvitationDesigner from "./invitation-designer";
 export default function EditorPage({ id }: { id: string }) {
@@ -108,14 +107,7 @@ export default function EditorPage({ id }: { id: string }) {
       </main>
     );
   if (readOnly && user)
-    return (
-      <InvitationRecord
-        key={`${event.id}-${params.get("tab") || "invitation"}`}
-        event={event}
-        user={user}
-        initialTab={recordTab(params.get("tab"))}
-      />
-    );
+    return <InvitationRecord key={event.id} event={event} user={user} />;
   return (
     <ColorMemoryProvider userId={userId}>
       {paymentReturn && (

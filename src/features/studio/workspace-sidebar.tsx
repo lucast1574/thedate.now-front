@@ -6,11 +6,10 @@ import InvitationSwitcher from "./invitation-switcher";
 import { useActiveInvitation } from "./use-active-invitation";
 import { organizationEventHref } from "@/lib/events/organization-events";
 import Link from "next/link";
-import ProductAlternative from "./product-alternative";
 import Brand from "@/components/brand";
 import Icon from "@/components/icon";
-import UserAvatar from "@/components/user-avatar";
-import type { User } from "@/lib/events/types";
+import WorkspaceAccount from "./workspace-account";
+import type { Event, User } from "@/lib/events/types";
 import { useUnreadInbox } from "@/features/messages/use-unread-inbox";
 import { useBrowserPush } from "@/features/messages/use-browser-push";
 export default function WorkspaceSidebar({
@@ -19,9 +18,11 @@ export default function WorkspaceSidebar({
   wedding,
   user,
   active = "events",
+  recordEvent,
 }: {
   eventId?: string;
   guard?: () => boolean;
+  recordEvent?: Event;
   wedding: boolean;
   user: User;
   active?:
@@ -40,22 +41,22 @@ export default function WorkspaceSidebar({
   const i18n = useTranslator();
 
   const router = useRouter();
-  const { events, selected, error } = useActiveInvitation(
-    user,
-    wedding ? "wedding" : "general",
-    eventId,
-  );
+  const {
+    events,
+    selected: activeInvitation,
+    error,
+    closed,
+  } = useActiveInvitation(user, wedding ? "wedding" : "general", eventId);
+  const selected = recordEvent ?? activeInvitation;
+  const paid = selected?.paymentStatus === "paid" && !selected.isDemo;
+  const messagesClosed = Boolean(recordEvent) || closed;
   useBrowserPush(user.id, wedding);
   const unread = useUnreadInbox(
-    selected && !selected.isDemo && selected.paymentStatus === "paid"
-      ? selected.id
-      : undefined,
+    paid && !messagesClosed ? selected.id : undefined,
   );
   const unreadLabel = unread ? i18n("Mensajes sin leer") : undefined;
   const toolHref = (tool: string) =>
-    selected && !selected.isDemo && selected.paymentStatus === "paid"
-      ? organizationEventHref(selected, tool)
-      : `/organizar?tool=${tool}`;
+    paid ? organizationEventHref(selected, tool) : `/organizar?tool=${tool}`;
   return (
     <aside
       className="workspace-sidebar"
@@ -116,27 +117,37 @@ export default function WorkspaceSidebar({
               i18n("Quién regala cada detalle"),
             ],
           ] as const
-        ).map(([key, icon, title, hint]) => (
-          <Link
-            key={key}
-            href={toolHref(key)}
-            aria-label={key === "messages" ? unreadLabel : undefined}
-            aria-current={
-              active === key || (key === "messages" && active === "payments")
-                ? "page"
-                : undefined
-            }
-          >
-            <Icon name={icon} />
-            <span>
-              {title}
-              <small>{hint}</small>
-            </span>
-            {key === "messages" && unread && (
-              <span aria-hidden className="workspace-unread-dot" />
-            )}
-          </Link>
-        ))}
+        )
+          .filter(([key]) => key !== "messages" || !messagesClosed)
+          .map(([key, icon, title, hint]) => (
+            <Link
+              key={key}
+              href={toolHref(key)}
+              onNavigate={(navigation) => {
+                if (!recordEvent) return;
+                const target = new URL(toolHref(key), window.location.href);
+                if (target.pathname !== window.location.pathname) return;
+                navigation.preventDefault();
+                if (target.search !== window.location.search)
+                  window.history.pushState(null, "", target);
+              }}
+              aria-label={key === "messages" ? unreadLabel : undefined}
+              aria-current={
+                active === key || (key === "messages" && active === "payments")
+                  ? "page"
+                  : undefined
+              }
+            >
+              <Icon name={icon} />
+              <span>
+                {title}
+                <small>{hint}</small>
+              </span>
+              {key === "messages" && unread && (
+                <span aria-hidden className="workspace-unread-dot" />
+              )}
+            </Link>
+          ))}
         {(user.role === "admin" ||
           user.role === (wedding ? "planner" : "organizer")) && (
           <Link
@@ -180,21 +191,11 @@ export default function WorkspaceSidebar({
           </Link>
         )}
       </nav>
-      <div className="workspace-sidebar-bottom">
-        {!user.sharedAccessOnly && <ProductAlternative wedding={wedding} />}
-        <Link
-          className="workspace-user"
-          href="/profile"
-          aria-label={i18n("Mi perfil")}
-          aria-current={active === "profile" ? "page" : undefined}
-        >
-          <UserAvatar user={user} />
-          <span>
-            <strong>{user.name}</strong>
-            <small>{i18n("Mi perfil")}</small>
-          </span>
-        </Link>
-      </div>
+      <WorkspaceAccount
+        user={user}
+        wedding={wedding}
+        current={active === "profile"}
+      />
     </aside>
   );
 }

@@ -45,10 +45,17 @@ export function useActiveInvitation(user: User, kind: Kind, eventId?: string) {
   const available = events.filter((event) => !eventReadOnly(event));
   const real = available.filter((event) => !event.isDemo);
   const selected = explicit
-    ? available.find((event) => event.id === explicit)
+    ? events.find((event) => event.id === explicit)
     : real.length === 1
       ? real[0]
-      : available.find((event) => event.id === remembered);
+      : (real.length ? available : events).find(
+          (event) => event.id === remembered,
+        );
   useEventRecency(user.id, kind, selected?.id);
-  return { events: available, selected, error };
+  const closed =
+    eventReadOnly(selected) ||
+    (!explicit &&
+      real.length === 0 &&
+      events.some((event) => eventReadOnly(event)));
+  return { events: available, selected, error, closed };
 }

@@ -20,11 +20,13 @@ export default function InvitationSwitcher({
   const invitations = events.filter(
     (event) => !event.isDemo && !eventReadOnly(event),
   );
-  if (invitations.length < 2) return null;
+  const pastSelection =
+    selected && eventReadOnly(selected) ? selected : undefined;
+  if (invitations.length < (pastSelection ? 1 : 2)) return null;
   return (
     <div className="workspace-invitation">
       <span className="workspace-invitation-label">
-        {i18n("Estás organizando")}
+        {i18n(pastSelection ? "Invitación" : "Estás organizando")}
       </span>
       <Listbox
         aria-label={i18n("Cambiar invitación")}
@@ -62,6 +64,11 @@ export default function InvitationSwitcher({
         {(!selected || selected.isDemo) && (
           <option value="" disabled>
             {i18n("Elige tu invitación")}
+          </option>
+        )}
+        {pastSelection && (
+          <option value={pastSelection.id} disabled>
+            {pastSelection.title}
           </option>
         )}
         {invitations.map((event) => (
