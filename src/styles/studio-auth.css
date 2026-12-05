@@ -92,16 +92,10 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
+  display: flex;
+  flex-direction: column;
   min-height: 520px;
-  background: var(--ui-soft);
-}
-.studio-auth-photo {
-  position: absolute;
-  inset: 0;
-}
-.studio-auth-photo img {
-  object-fit: cover;
-  object-position: center 56%;
+  background: color-mix(in srgb, var(--ui-soft) 35%, var(--ui-surface));
 }
 .studio-auth-stationery {
   position: absolute;
@@ -110,8 +104,8 @@
   gap: 12px;
   max-width: 70%;
   padding: 20px 28px;
-  color: var(--ui-ink);
-  background: var(--ui-surface);
+  color: white;
+  background: #392820;
   font:
     500 clamp(22px, 3vw, 38px)/1.12 var(--font-serif),
     serif;
@@ -119,28 +113,10 @@
 .studio-auth-stationery .ui-icon {
   width: 20px;
   height: 20px;
-  color: var(--ui-accent);
-}
-.office-wedding .studio-auth-art {
-  display: flex;
-  flex-direction: column;
-}
-.office-wedding .studio-auth-stationery {
-  position: static;
-  display: flex;
-  align-items: center;
-  max-width: none;
-  padding: 16px clamp(20px, 4vw, 48px);
-  border-top: 1px solid var(--ui-border);
-  font-size: clamp(22px, 2.3vw, 32px);
 }
 .office-general .studio-auth-stationery {
-  color: white;
   background: #302043;
   font-family: var(--font-party), sans-serif;
-}
-.office-general .studio-auth-stationery .ui-icon {
-  color: inherit;
 }
 @media (max-width: 760px) {
   .studio-auth-layout {
@@ -148,19 +124,13 @@
   }
   .studio-auth-art {
     min-height: 0;
-    aspect-ratio: 16 / 10;
     margin: 0 24px 24px;
     border-radius: 10px;
-  }
-  .studio-auth-photo img {
-    object-position: center 36%;
-  }
-  .office-wedding .studio-auth-art {
-    aspect-ratio: auto;
   }
   .studio-auth-stationery {
     inset: auto auto 16px 16px;
     gap: 8px;
+    max-width: calc(100% - 32px);
     padding: 12px 16px;
   }
   .studio-auth-stationery .ui-icon {

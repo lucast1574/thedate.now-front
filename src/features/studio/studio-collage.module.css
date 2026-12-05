@@ -1,0 +1,30 @@
+.collage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, 1.12fr);
+  grid-template-areas:
+    "main upper"
+    "main lower"
+    "wide wide";
+  gap: clamp(8px, 0.85vw, 14px);
+  padding: clamp(12px, 1.75vw, 28px);
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+}
+
+.tile img {
+  object-fit: cover;
+}
+
+@media (max-width: 760px) {
+  .collage {
+    flex: none;
+    aspect-ratio: 1;
+    padding: 8px;
+  }
+}
