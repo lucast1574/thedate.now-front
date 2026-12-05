@@ -63,9 +63,6 @@
 .venue-area-dance > .ui-icon,
 .venue-area-dance > strong {
   z-index: 1;
-  background: var(--ui-surface);
-  padding: 3px 8px;
-  box-sizing: content-box;
 }
 .dance-floor-grid {
   position: absolute;
