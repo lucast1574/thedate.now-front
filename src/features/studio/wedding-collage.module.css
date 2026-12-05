@@ -3,11 +3,15 @@
   flex: 1;
   min-height: 0;
   grid-template-columns: repeat(12, minmax(0, 1fr));
-  grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, 1.18fr);
+  grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr) repeat(
+      2,
+      minmax(0, 0.85fr)
+    );
   grid-template-areas:
-    "garden garden garden garden garden garden garden garden walk walk walk walk"
-    "garden garden garden garden garden garden garden garden flowers flowers flowers flowers"
-    "ceremony ceremony ceremony ceremony ceremony ceremony ceremony rings rings rings rings rings";
+    "walk walk walk walk walk walk walk garden garden garden garden garden"
+    "walk walk walk walk walk walk walk flowers flowers flowers rings rings"
+    "ceremony ceremony ceremony ceremony ceremony dance dance dance dance cake cake cake"
+    "ceremony ceremony ceremony ceremony ceremony dance dance dance dance invitation invitation invitation";
   gap: clamp(8px, 0.85vw, 14px);
   padding: clamp(12px, 1.75vw, 28px);
   background: color-mix(in srgb, var(--ui-soft) 35%, var(--ui-surface));
@@ -31,6 +35,10 @@
   grid-area: walk;
 }
 
+.walk img {
+  object-position: center 73%;
+}
+
 .flowers {
   grid-area: flowers;
 }
@@ -43,10 +51,32 @@
   grid-area: rings;
 }
 
+.dance {
+  grid-area: dance;
+}
+
+.dance img {
+  object-position: center 28%;
+}
+
+.cake {
+  grid-area: cake;
+}
+
+.invitation {
+  grid-area: invitation;
+}
+
 @media (max-width: 760px) {
   .collage {
     flex: none;
-    aspect-ratio: 10 / 11;
+    aspect-ratio: 4 / 5;
+    grid-template-rows: repeat(3, minmax(0, 1fr)) minmax(0, 0.8fr);
+    grid-template-areas:
+      "walk walk walk walk walk walk walk garden garden garden garden garden"
+      "walk walk walk walk walk walk walk flowers flowers flowers flowers flowers"
+      "ceremony ceremony ceremony ceremony ceremony ceremony dance dance dance dance dance dance"
+      "rings rings rings rings cake cake cake cake invitation invitation invitation invitation";
     padding: 8px;
   }
 }
