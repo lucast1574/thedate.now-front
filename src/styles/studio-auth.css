@@ -135,6 +135,9 @@
     margin: 0 24px 24px;
     border-radius: 10px;
   }
+  .office-general .studio-auth-art img {
+    object-position: center 36%;
+  }
   .studio-auth-stationery {
     inset: auto auto 16px 16px;
     gap: 8px;

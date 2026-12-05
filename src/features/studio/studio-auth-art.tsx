@@ -9,7 +9,9 @@ export default function StudioAuthArt({ wedding }: { wedding: boolean }) {
   return (
     <div className="studio-auth-art" aria-hidden="true">
       <Image
-        src={wedding ? "/studio/wedding.webp" : "/studio/celebration.webp"}
+        src={
+          wedding ? "/studio/wedding.webp" : "/studio/family-celebration.webp"
+        }
         fill
         alt=""
         unoptimized
