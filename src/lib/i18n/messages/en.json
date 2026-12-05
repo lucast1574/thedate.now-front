@@ -1214,7 +1214,7 @@
   "Mi regalo elegido": "My chosen gift",
   "Micrófono": "Microphone",
   "Miniatura de {v0}": "Thumbnail of {v0}",
-  "Mis invitaciones": "my invitations",
+  "Mis invitaciones": "My invitations",
   "Mis reportes": "my reports",
   "Mié": "Wed",
   "Modernas": "modern",
@@ -2623,5 +2623,15 @@
   "Compra por recomendación": "Referred purchase",
   "Aquí verás las comisiones de tus eventos y recomendaciones.": "Commissions from your events and referrals appear here.",
   "Aquí verás las compras hechas con tu enlace.": "Purchases made through your link appear here.",
-  "Las comisiones aparecen al confirmarse el pago.": "Commissions appear once the payment is confirmed."
+  "Las comisiones aparecen al confirmarse el pago.": "Commissions appear once the payment is confirmed.",
+  "Inicia sesión": "Sign in",
+  "Crea tu cuenta en Save the Date": "Create your Save the Date account",
+  "Crea tu cuenta en The Date": "Create your The Date account",
+  "Crea tu primera invitación para empezar.": "Create your first invitation to get started.",
+  "Editar diseño": "Edit design",
+  "Probar el editor": "Try the editor",
+  "Valentina y Mateo": "Valentina and Mateo",
+  "Una noche entre amigos": "An evening with friends",
+  "{v0} invitación": "{v0} invitation",
+  "{v0} invitaciones": "{v0} invitations"
 }

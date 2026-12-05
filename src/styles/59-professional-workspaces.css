@@ -267,18 +267,6 @@
 .office-wedding .shared-invite-panel h2 {
   font-family: var(--font-serif), Georgia, serif;
 }
-.workspace-content > .professional-upgrade {
-  margin: 32px 32px 0;
-}
-@media (max-width: 550px) {
-  .shared-celebrations {
-    padding-inline: 20px;
-  }
-  .workspace-content > .professional-upgrade {
-    margin: 20px;
-  }
-}
-
 .form-rule-suggestions button[aria-pressed="true"] {
   background: var(--ui-soft);
   border-color: var(--ui-accent);

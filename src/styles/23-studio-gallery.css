@@ -1,269 +1,241 @@
-/* Gallery previews use the invitation renderer, including private draft photos. */
-.invitation-card-public-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 32px;
-  margin-top: 4px;
-  color: var(--ui-muted);
-  font-size: 12px;
-  text-decoration: none;
-}
-.invitation-card-public-link svg {
-  width: 13px;
-  height: 13px;
-}
-.invitation-card-public-link:hover,
-.invitation-card-public-link:focus-visible {
-  outline: none;
-  color: var(--ui-ink);
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
 .workspace-gallery {
-  max-width: 1520px;
-  margin: 0 auto;
-  padding: 64px clamp(28px, 4vw, 68px) 72px;
+  width: min(100%, 1196px);
+  margin-inline: auto;
+  padding: 36px clamp(24px, 4vw, 48px) 48px;
+  display: grid;
+  gap: 28px;
 }
 .gallery-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 32px;
-  margin-bottom: 62px;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ui-border);
 }
 .gallery-heading h1 {
-  color: var(--workspace-ink);
+  margin: 0;
   font:
-    400 clamp(42px, 4.5vw, 66px)/1.06 var(--font-serif),
+    500 clamp(28px, 3vw, 38px)/1.12 var(--font-serif),
     serif;
-  letter-spacing: -0.025em;
-  margin: 18px 0;
+  color: var(--ui-ink);
 }
-.gallery-heading h1 em {
-  color: var(--workspace-accent);
-  font-weight: 400;
-}
-.gallery-heading > div > p:last-child {
+.gallery-heading p,
+.gallery-pending p,
+.gallery-empty {
+  margin: 6px 0 0;
+  color: var(--ui-muted);
   font-size: 14px;
-  color: #8b8074;
-  line-height: 1.7;
 }
 .gallery-create {
-  display: flex;
-  gap: 10px;
+  display: inline-flex;
   align-items: center;
-  flex-shrink: 0;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  flex: none;
   border: 0;
-  background: var(--workspace-ink);
-  color: #fffaf2;
-  border-radius: 6px;
-  padding: 15px 22px;
-  font-size: 12px;
+  border-radius: 8px;
+  padding: 10px 16px;
+  color: #fff;
+  background: var(--ui-accent);
+  font:
+    600 14px/1.35 var(--font-sans),
+    sans-serif;
   cursor: pointer;
 }
-.gallery-create .ui-icon {
-  width: 18px;
-  height: 18px;
+.gallery-create .ui-icon,
+.invitation-card-open .ui-icon,
+.invitation-card-actions .ui-icon,
+.gallery-pending .ui-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
 }
-.gallery-section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  margin-bottom: 22px;
+.gallery-pending,
+.gallery-empty {
+  padding: 20px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--ui-soft) 42%, var(--ui-surface));
 }
-.gallery-section-heading h2 {
+.gallery-pending h2 {
   font-size: 16px;
-  font-weight: 600;
+  margin: 0;
 }
-.gallery-section-heading span {
-  font-size: 12px;
-  color: #918478;
+.gallery-pending ul {
+  display: grid;
+  gap: 8px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+.gallery-pending a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .invitation-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
-  gap: 36px 26px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  align-items: start;
+  gap: 24px;
 }
 .invitation-card {
   min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--ui-border);
+  border-radius: 14px;
+  background: var(--ui-surface);
 }
 .invitation-card-preview {
-  width: 100%;
-  aspect-ratio: 4/3;
-  display: block;
   position: relative;
+  display: block;
   overflow: hidden;
-  border-radius: 10px;
-  background: #e9ded0;
-  box-shadow: 0 8px 26px #58433109;
-  border: 1px solid #e3d8ca;
-  transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+  aspect-ratio: 4 / 3;
+  border-radius: 7px;
+  background: var(--ui-soft);
 }
-.invitation-card-preview:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px #58433118;
+.invitation-card-open {
+  position: absolute;
+  inset: auto 10px 10px auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: var(--ui-surface);
+  color: var(--ui-ink);
+  font-size: 13px;
+  font-weight: 600;
 }
-.invitation-thumbnail {
-  width: 100%;
-  height: 100%;
+.invitation-thumbnail,
+.invitation-demo-art {
   position: absolute;
   inset: 0;
   overflow: hidden;
-  background: #f0e9df;
   pointer-events: none;
 }
+.invitation-thumbnail {
+  background: var(--ui-soft);
+}
 .invitation-thumbnail iframe {
-  border: 0;
-  transform-origin: top left;
   position: absolute;
   top: 0;
   left: 0;
+  border: 0;
+  transform-origin: top left;
   pointer-events: none;
 }
-.card-edit {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: absolute;
-  right: 12px;
-  bottom: 12px;
-  font-size: 12px;
-  padding: 10px 14px;
-  background: #fffaf2ee;
-  border-radius: 24px;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.card-edit .ui-icon {
-  width: 15px;
-  height: 15px;
-}
-.invitation-card-preview:hover .card-edit,
-.invitation-card-preview:focus-visible .card-edit {
-  opacity: 1;
-}
 .invitation-card-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 16px 2px 0;
+  display: grid;
+  gap: 5px;
+  padding: 16px 10px 12px;
 }
-.invitation-card-meta > div {
-  min-width: 0;
-}
-.card-status {
-  font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--workspace-accent);
-}
-.card-status.demo {
-  color: var(--workspace-accent);
-}
-.invitation-demo-description {
-  margin: 6px 0 0;
-  font-size: 12px;
+.card-status,
+.invitation-card-meta p {
+  margin: 0;
+  font-size: 13px;
   line-height: 1.5;
-  color: #75695e;
+  color: var(--ui-muted);
 }
-.invitation-card h3 {
+.invitation-card-meta h2 {
+  margin: 0;
   font:
-    400 23px/1.2 var(--font-serif),
+    500 24px/1.2 var(--font-serif),
     serif;
-  margin: 8px 0 6px;
   overflow-wrap: anywhere;
 }
-.invitation-card-meta small {
-  font-size: 12px;
-  color: #998d80;
-}
-.card-manage {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-self: center;
-  align-items: center;
-  gap: 4px;
-  font-size: 12px;
-  color: #918478;
-}
-.card-manage .ui-icon {
-  width: 14px;
-  height: 14px;
-}
-.invitation-new-card {
-  width: 100%;
-  min-width: 0;
-  min-height: 0;
-  padding: 20px;
-  align-self: start;
-  aspect-ratio: 4/3;
+.invitation-card-actions {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   align-items: center;
-  justify-content: center;
-  gap: 14px;
-  background: transparent;
-  border: 1px dashed #cfc0af;
-  border-radius: 10px;
-  color: #9a7a62;
-  cursor: pointer;
+  min-height: 44px;
+  margin-inline: 10px;
+  border-top: 1px solid var(--ui-border);
 }
-.invitation-new-card > .ui-icon {
-  width: 32px;
-  height: 32px;
+.invitation-card-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  color: var(--ui-muted);
+  font-size: 13px;
 }
-.invitation-new-card strong {
-  font:
-    400 24px var(--font-serif),
-    serif;
+.invitation-card-actions .card-manage {
+  color: var(--ui-ink);
+  font-weight: 600;
 }
-.invitation-new-card span {
-  font-size: 12px;
-  color: #998d80;
+.invitation-card-preview:focus-visible {
+  outline: none;
 }
-@media (max-width: 1050px) {
-  .gallery-heading {
-    align-items: start;
-    flex-direction: column;
-    gap: 14px;
+.invitation-card-preview:is(:hover, :focus-visible) .invitation-card-open {
+  color: white;
+  background: var(--ui-accent);
+}
+.gallery-pending a:focus-visible,
+.invitation-card-actions a:is(:hover, :focus-visible) {
+  outline: none;
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.workspace-gallery .professional-upgrade {
+  background: var(--ui-surface);
+  margin: 0;
+}
+.office .workspace-gallery .professional-upgrade .office-button {
+  color: var(--ui-ink);
+  background: var(--ui-soft);
+}
+.office
+  .workspace-gallery
+  .professional-upgrade
+  .office-button:is(:hover, :focus-visible) {
+  color: var(--ui-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .invitation-card-preview > :is(.invitation-thumbnail, .invitation-demo-art) {
+    transition: scale 220ms ease-out;
   }
-  .workspace-gallery {
-    padding: 42px 30px;
+  .invitation-card-preview:is(:hover, :focus-visible)
+    > :is(.invitation-thumbnail, .invitation-demo-art) {
+    scale: 1.035;
   }
 }
 @media (max-width: 640px) {
+  .workspace:has(.workspace-gallery) .workspace-sidebar {
+    padding: 14px 16px 10px;
+    gap: 12px;
+  }
+  .workspace:has(.workspace-gallery) .workspace-sidebar nav {
+    scrollbar-width: thin;
+    scroll-snap-type: x proximity;
+  }
+  .workspace:has(.workspace-gallery) .workspace-sidebar nav a {
+    min-height: 44px;
+    padding: 8px;
+    gap: 6px;
+    scroll-snap-align: start;
+  }
+  .workspace:has(.workspace-gallery) .workspace-sidebar nav .ui-icon {
+    width: 16px;
+    height: 16px;
+  }
   .workspace-gallery {
-    padding: 34px 20px 60px;
+    padding: 24px 16px 36px;
+    gap: 24px;
   }
   .gallery-heading {
-    margin-bottom: 34px;
-  }
-  .gallery-heading h1 {
-    font-size: 42px;
-  }
-  .gallery-section-heading {
-    align-items: start;
+    align-items: flex-start;
     flex-direction: column;
-    gap: 5px;
-  }
-  .gallery-section-heading h2 {
-    margin: 0;
-  }
-  .invitation-grid {
-    grid-template-columns: 1fr;
-    gap: 28px;
-  }
-  .card-edit {
-    opacity: 1;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .invitation-card-preview,
-  .card-edit {
-    transition: none;
+    gap: 16px;
+    padding-bottom: 16px;
   }
 }

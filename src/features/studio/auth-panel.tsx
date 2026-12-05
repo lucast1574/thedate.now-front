@@ -5,6 +5,7 @@ import Alert from "@/components/alert";
 import ActionButton from "@/components/action-button";
 import { useState, type FormEvent } from "react";
 import GoogleIcon from "@/components/google-icon";
+import Icon from "@/components/icon";
 import type { AccountFields, AuthMode } from "@/lib/events/types";
 export default function AuthPanel({
   wedding,
@@ -53,15 +54,12 @@ export default function AuthPanel({
     <section className={`auth-panel${invitation ? " invitation-auth" : ""}`}>
       {!invitation && (
         <>
-          <p className="office-kicker">
-            {wedding ? i18n("ESTUDIO DE BODAS") : i18n("MI ESPACIO DE EVENTOS")}
-          </p>
           <h1>
             {mode === "login"
-              ? i18n("Bienvenido de nuevo.")
+              ? i18n("Inicia sesión")
               : wedding
-                ? i18n("Creemos algo inolvidable.")
-                : i18n("Que empiece el plan.")}
+                ? i18n("Crea tu cuenta en Save the Date")
+                : i18n("Crea tu cuenta en The Date")}
           </h1>
           <p>
             {wedding && !personalCreation
@@ -128,7 +126,7 @@ export default function AuthPanel({
                 : wedding && !personalCreation
                   ? i18n("Crear cuenta de planner")
                   : i18n("Crear mi cuenta")}{" "}
-          {!invitation && "↗"}
+          {!invitation && <Icon name="arrow" />}
         </ActionButton>
       </form>
       {!invitation && googleEnabled && (
@@ -158,7 +156,8 @@ export default function AuthPanel({
             ? i18n("¿Organizas otro tipo de evento?")
             : i18n("¿Planeas bodas?")}{" "}
           <a href={otherPortal}>
-            {wedding ? i18n("Ir a The Date") : i18n("Ir al Estudio de bodas")} ↗
+            {wedding ? i18n("Ir a The Date") : i18n("Ir al Estudio de bodas")}{" "}
+            <Icon name="arrow" />
           </a>
         </p>
       )}

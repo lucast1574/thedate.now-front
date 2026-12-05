@@ -1214,7 +1214,7 @@
   "Mi regalo elegido": "Meu presente escolhido",
   "Micrófono": "Microfone",
   "Miniatura de {v0}": "Miniatura de {v0}",
-  "Mis invitaciones": "meus convites",
+  "Mis invitaciones": "Meus convites",
   "Mis reportes": "meus relatórios",
   "Mié": "Quarta",
   "Modernas": "moderno",
@@ -2623,5 +2623,15 @@
   "Compra por recomendación": "Compra por indicação",
   "Aquí verás las comisiones de tus eventos y recomendaciones.": "As comissões dos seus eventos e indicações aparecem aqui.",
   "Aquí verás las compras hechas con tu enlace.": "As compras feitas pelo seu link aparecem aqui.",
-  "Las comisiones aparecen al confirmarse el pago.": "As comissões aparecem após a confirmação do pagamento."
+  "Las comisiones aparecen al confirmarse el pago.": "As comissões aparecem após a confirmação do pagamento.",
+  "Inicia sesión": "Entre na sua conta",
+  "Crea tu cuenta en Save the Date": "Crie sua conta no Save the Date",
+  "Crea tu cuenta en The Date": "Crie sua conta no The Date",
+  "Crea tu primera invitación para empezar.": "Crie seu primeiro convite para começar.",
+  "Editar diseño": "Editar design",
+  "Probar el editor": "Experimentar o editor",
+  "Valentina y Mateo": "Valentina e Mateo",
+  "Una noche entre amigos": "Uma noite entre amigos",
+  "{v0} invitación": "{v0} convite",
+  "{v0} invitaciones": "{v0} convites"
 }

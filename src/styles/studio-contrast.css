@@ -47,32 +47,6 @@
   background: var(--studio-hover);
 }
 .office:is(.office-wedding, .office-general)
-  .gallery-heading
-  > div
-  > p:last-child,
-.office:is(.office-wedding, .office-general) .gallery-section-heading span,
-.office:is(.office-wedding, .office-general) .invitation-card-meta small,
-.office:is(.office-wedding, .office-general) .card-manage,
-.office:is(.office-wedding, .office-general) .invitation-demo-description,
-.office:is(.office-wedding, .office-general) .invitation-new-card > span {
-  color: var(--ui-muted);
-}
-.office:is(.office-wedding, .office-general) .invitation-card-preview {
-  border-color: var(--ui-border);
-}
-.office:is(.office-wedding, .office-general) .invitation-new-card {
-  background: var(--ui-surface);
-  color: var(--ui-accent);
-  border-color: var(--studio-line);
-}
-.office:is(.office-wedding, .office-general) .invitation-new-card:hover,
-.office:is(.office-wedding, .office-general)
-  .invitation-new-card:focus-visible {
-  outline: none;
-  box-shadow: none;
-  background: var(--ui-soft);
-}
-.office:is(.office-wedding, .office-general)
   :is(.manager-wedding, .manager-general) {
   background: var(--ui-background);
 }

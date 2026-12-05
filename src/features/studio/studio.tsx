@@ -9,7 +9,7 @@ import OwnEvents from "./own-events";
 import AuthPanel from "./auth-panel";
 import StudioHeader from "./studio-header";
 import WorkspaceSidebar from "./workspace-sidebar";
-import ProfessionalUpgrade from "./professional-upgrade";
+import StudioAuthArt from "./studio-auth-art";
 import EventGallery from "./event-gallery";
 import ProductAlternative from "./product-alternative";
 import EventWorkspace from "./event-workspace";
@@ -88,27 +88,30 @@ export default function Studio({
   if (!session.user)
     return (
       <main
-        className={`office ${wedding ? "office-wedding" : "office-general"}`}
+        className={`office studio-auth ${wedding ? "office-wedding" : "office-general"}`}
       >
         <StudioHeader wedding={wedding} />
         {session.loading ? (
           <p className="account-loading">{i18n("Abriendo tu estudio…")}</p>
         ) : (
-          <AuthPanel
-            wedding={wedding}
-            googleEnabled={googleEnabled}
-            googleNext={ownEvents ? "/?own=1" : "/"}
-            personalCreation={ownEvents}
-            busy={feedback.busy}
-            error={feedback.error}
-            onClearError={() => feedback.setError("")}
-            onSignIn={async (fields, mode) => {
-              await feedback.run(async () => {
-                const user = await session.signIn(fields, mode);
-                if (ownEvents && !user.sharedAccessOnly) create();
-              });
-            }}
-          />
+          <div className="studio-auth-layout">
+            <AuthPanel
+              wedding={wedding}
+              googleEnabled={googleEnabled}
+              googleNext={ownEvents ? "/?own=1" : "/"}
+              personalCreation={ownEvents}
+              busy={feedback.busy}
+              error={feedback.error}
+              onClearError={() => feedback.setError("")}
+              onSignIn={async (fields, mode) => {
+                await feedback.run(async () => {
+                  const user = await session.signIn(fields, mode);
+                  if (ownEvents && !user.sharedAccessOnly) create();
+                });
+              }}
+            />
+            <StudioAuthArt wedding={wedding} />
+          </div>
         )}
       </main>
     );
@@ -149,18 +152,13 @@ export default function Studio({
             <>
               <Alert>{feedback.error}</Alert>
               <Alert variant="success">{feedback.notice}</Alert>
-              {canCreate && session.user.role === "user" && (
-                <ProfessionalUpgrade
-                  wedding={wedding}
-                  onUpgrade={session.setUser}
-                />
-              )}
               <EventGallery
                 user={session.user}
                 portal={portal}
                 events={events.events}
                 loading={events.loading}
                 onCreate={create}
+                onUpgrade={session.setUser}
               />
             </>
           )}

@@ -1,0 +1,147 @@
+.studio-auth {
+  display: flex;
+  flex-direction: column;
+}
+.office.studio-auth .office-header {
+  min-height: 64px;
+  height: auto;
+  flex: none;
+  flex-wrap: nowrap;
+  padding: 12px clamp(20px, 4vw, 64px);
+  gap: 12px;
+}
+.studio-auth .office-header > span {
+  color: var(--ui-muted);
+  font-size: 13px;
+  text-align: end;
+}
+.studio-auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+  align-items: stretch;
+  flex: 1;
+}
+.studio-auth .auth-panel {
+  align-self: center;
+  width: min(100% - 48px, 384px);
+  margin: 48px auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.studio-auth .auth-panel h1 {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 4vw, 52px);
+  line-height: 1.04;
+  overflow-wrap: anywhere;
+}
+.studio-auth .auth-panel > h1 + p {
+  margin: 0 0 28px;
+  color: var(--ui-muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.studio-auth .auth-panel :is(input, .office-button, .google-button) {
+  min-height: 46px;
+  border-radius: 8px;
+}
+.studio-auth .auth-panel label {
+  font-size: 14px;
+  font-weight: 500;
+}
+.studio-auth .auth-panel input {
+  font-size: 16px;
+}
+.studio-auth .auth-panel input:focus {
+  border-color: var(--ui-border);
+  background: color-mix(in srgb, var(--ui-soft) 44%, var(--ui-surface));
+}
+.studio-auth .auth-panel .office-button {
+  gap: 8px;
+  margin-top: 2px;
+}
+.studio-auth .auth-panel .google-button {
+  margin-top: 12px;
+}
+.studio-auth .auth-panel .plain-button {
+  margin-top: 16px;
+  min-height: 44px;
+}
+.studio-auth .portal-switch {
+  margin-top: 16px;
+  border-top: 1px solid var(--ui-border);
+  padding-top: 16px;
+}
+.studio-auth :is(.office-button, .portal-switch) .ui-icon {
+  display: inline-block;
+  vertical-align: middle;
+  width: 14px;
+  height: 14px;
+}
+.studio-auth :is(.office-brand, .plain-button, .portal-switch a):focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.studio-auth .google-button:focus-visible {
+  outline: none;
+  background: var(--ui-soft);
+}
+.studio-auth-art {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 520px;
+  background: var(--ui-soft);
+}
+.studio-auth-art img {
+  object-fit: cover;
+  object-position: center 56%;
+}
+.studio-auth-stationery {
+  position: absolute;
+  inset: auto auto clamp(24px, 5vw, 64px) clamp(24px, 5vw, 64px);
+  display: grid;
+  gap: 12px;
+  max-width: 70%;
+  padding: 20px 28px;
+  color: var(--ui-ink);
+  background: var(--ui-surface);
+  font:
+    500 clamp(22px, 3vw, 38px)/1.12 var(--font-serif),
+    serif;
+}
+.studio-auth-stationery .ui-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--ui-accent);
+}
+.office-general .studio-auth-stationery {
+  color: white;
+  background: #302043;
+  font-family: var(--font-party), sans-serif;
+}
+.office-general .studio-auth-stationery .ui-icon {
+  color: inherit;
+}
+@media (max-width: 760px) {
+  .studio-auth-layout {
+    display: block;
+  }
+  .studio-auth-art {
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+    margin: 0 24px 24px;
+    border-radius: 10px;
+  }
+  .studio-auth-stationery {
+    inset: auto auto 16px 16px;
+    gap: 8px;
+    padding: 12px 16px;
+  }
+  .studio-auth-stationery .ui-icon {
+    width: 16px;
+    height: 16px;
+  }
+}

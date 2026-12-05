@@ -23,11 +23,8 @@
 .office.office-general .office-kicker {
   color: #a82b59;
 }
-.office.office-general .gallery-heading h1 em {
-  color: var(--ui-accent);
-}
 .office.office-general .demo-cover-general {
-  background: linear-gradient(135deg, #48247f, #7040ad);
+  background: #48247f;
 }
 .office.office-general .demo-cover-general p {
   color: #ffffff;

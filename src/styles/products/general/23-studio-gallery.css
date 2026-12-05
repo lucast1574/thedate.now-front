@@ -1,41 +1,8 @@
-.office-general .gallery-heading h1 {
+.office-general .gallery-heading h1,
+.office-general .invitation-card-meta h2 {
   font-family: var(--font-sans), sans-serif;
-  font-weight: 700;
-  font-size: clamp(36px, 4vw, 58px);
-  letter-spacing: -0.05em;
+  font-weight: 600;
 }
-.office-general .gallery-heading h1 em {
-  font-style: normal;
-  font-weight: 700;
-  color: var(--ui-accent);
-}
-.office-general .gallery-create {
-  background: var(--ui-accent);
-  border-radius: 30px;
-  box-shadow: none;
-}
-.office-general .invitation-card-preview {
-  border-radius: 20px;
-  border-color: #e6d9f4;
-  background: #ebe0fb;
-}
-.office-general .invitation-card h3 {
-  font:
-    600 18px/1.3 var(--font-sans),
-    sans-serif;
-}
-.office-general .invitation-new-card {
-  border-radius: 20px;
-  border-color: var(--ui-accent);
-  color: var(--ui-accent);
-  background: var(--ui-surface);
-}
-.office-general .invitation-new-card strong {
-  font:
-    600 18px var(--font-sans),
-    sans-serif;
-}
-
-.office-general .invitation-thumbnail {
-  background: #e6edfa;
+.office-general .invitation-card-meta h2 {
+  font-size: 20px;
 }

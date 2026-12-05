@@ -52,7 +52,7 @@ test("saving edits returns to the gallery only after a successful save", async (
       "auth-panel",
       "studio-header",
       "workspace-sidebar",
-      "professional-upgrade",
+      "studio-auth-art",
       "event-gallery",
       "product-alternative",
     ])
