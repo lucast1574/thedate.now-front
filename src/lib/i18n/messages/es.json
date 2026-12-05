@@ -2650,5 +2650,9 @@
   "{v0} invitación": "{v0} invitación",
   "{v0} invitaciones": "{v0} invitaciones",
   "Mensajes enviados": "Mensajes enviados",
-  "Todavía no hay mensajes enviados a este invitado.": "Todavía no hay mensajes enviados a este invitado."
+  "Todavía no hay mensajes enviados a este invitado.": "Todavía no hay mensajes enviados a este invitado.",
+  "Solo lectura": "Solo lectura",
+  "Copiar mensaje": "Copiar mensaje",
+  "Mensaje copiado": "Mensaje copiado",
+  "No se pudo copiar el mensaje.": "No se pudo copiar el mensaje."
 }

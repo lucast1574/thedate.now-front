@@ -2650,5 +2650,9 @@
   "{v0} invitación": "{v0} invitation",
   "{v0} invitaciones": "{v0} invitations",
   "Mensajes enviados": "Sent messages",
-  "Todavía no hay mensajes enviados a este invitado.": "No messages have been sent to this guest yet."
+  "Todavía no hay mensajes enviados a este invitado.": "No messages have been sent to this guest yet.",
+  "Solo lectura": "Read only",
+  "Copiar mensaje": "Copy message",
+  "Mensaje copiado": "Message copied",
+  "No se pudo copiar el mensaje.": "Could not copy the message."
 }

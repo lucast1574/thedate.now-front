@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import Alert from "@/components/alert";
-import Listbox from "@/components/listbox";
+import Icon from "@/components/icon";
 import {
   useRecordSnapshot,
   type RecordSnapshot,
@@ -10,23 +10,30 @@ import { fullName } from "@/lib/events/attendees";
 import type { Event, Guest } from "@/lib/events/types";
 import { useTranslator } from "@/lib/i18n/react";
 import type { MessagePage } from "./types";
+import SentMessageTimeline from "./sent-message-timeline";
 
 export default function SentMessageRecord({
   event,
   guests,
-  initialGuest,
+  guestId,
+  onSelectGuest,
 }: {
   event: Event;
   guests: RecordSnapshot<Guest[]>;
-  initialGuest: string | null;
+  guestId: string | null;
+  onSelectGuest: (id: string) => void;
 }) {
   const i18n = useTranslator();
-  const [selected, setSelected] = useState(initialGuest);
+  const [query, setQuery] = useState("");
+  const term = searchName(query.trim());
   const list = guests.data ?? [];
   const guest =
-    list.find((item) => item.id === selected) ??
+    list.find((item) => item.id === guestId) ??
     list.find((item) => item.sentAt) ??
     list[0];
+  const visibleGuests = list.filter((item) =>
+    searchName(fullName(item)).includes(term),
+  );
   const title = i18n("Mensajes enviados");
   return (
     <section
@@ -44,27 +51,64 @@ export default function SentMessageRecord({
       ) : !guests.data ? (
         <p role="status">{i18n("Cargando información…")}</p>
       ) : guest ? (
-        <>
-          <div className="sent-message-recipient">
-            <Listbox
-              aria-label={i18n("Invitado")}
-              value={guest.id}
-              onValueChange={setSelected}
-            >
-              {list.map((item) => (
-                <option key={item.id} value={item.id}>
-                  {fullName(item)}
-                </option>
+        <div className="sent-message-workspace">
+          <aside className="sent-message-guests" aria-label={i18n("Invitados")}>
+            <label className="message-center-search">
+              <Icon name="lucide:search" />
+              <input
+                type="search"
+                aria-label={i18n("Buscar por nombre")}
+                placeholder={i18n("Buscar por nombre")}
+                autoComplete="off"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+              />
+            </label>
+            <div className="sent-message-guest-list">
+              {visibleGuests.map((item) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  aria-pressed={item.id === guest.id}
+                  onClick={() => onSelectGuest(item.id)}
+                >
+                  <span className="sent-message-initial" aria-hidden="true">
+                    {Array.from(fullName(item).trim())[0]?.toLocaleUpperCase(
+                      i18n.locale,
+                    )}
+                  </span>
+                  <span>{fullName(item)}</span>
+                  {item.id === guest.id && <Icon name="lucide:check" />}
+                </button>
               ))}
-            </Listbox>
-          </div>
-          <SentMessageList key={guest.id} event={event} guestId={guest.id} />
-        </>
+              {!visibleGuests.length && (
+                <p role="status">{i18n("No hay invitados con este filtro.")}</p>
+              )}
+            </div>
+          </aside>
+          <section className="sent-message-thread" aria-label={fullName(guest)}>
+            <header>
+              <div>
+                <h3>{fullName(guest)}</h3>
+                {guest.phone && <p>{guest.phone}</p>}
+              </div>
+              <span>
+                <Icon name="lucide:lock-keyhole" />
+                {i18n("Solo lectura")}
+              </span>
+            </header>
+            <SentMessageList key={guest.id} event={event} guestId={guest.id} />
+          </section>
+        </div>
       ) : (
         <p>{i18n("No hay invitados en esta lista.")}</p>
       )}
     </section>
   );
+}
+
+function searchName(value: string) {
+  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 }
 
 function SentMessageList({
@@ -121,26 +165,20 @@ function SentMessageList({
   if (!messages.length)
     return <p>{i18n("Todavía no hay mensajes enviados a este invitado.")}</p>;
 
-  const date = new Intl.DateTimeFormat(i18n.locale, {
-    dateStyle: "medium",
-    timeStyle: "short",
-    timeZone: event.timeZone || "UTC",
-  });
   return (
     <>
-      <ol className="sent-message-list">
-        {messages.map((message) => (
-          <li key={message.id}>
-            <time dateTime={message.createdAt}>
-              {date.format(new Date(message.createdAt))}
-            </time>
-            <p>{message.text || message.media?.filename}</p>
-          </li>
-        ))}
-      </ol>
+      <SentMessageTimeline
+        messages={messages}
+        timeZone={event.timeZone || "UTC"}
+      />
       {error && <Alert>{error}</Alert>}
       {page?.hasMore && (
-        <button type="button" disabled={busy} onClick={() => void loadOlder()}>
+        <button
+          className="sent-message-older"
+          type="button"
+          disabled={busy}
+          onClick={() => void loadOlder()}
+        >
           {i18n(busy ? "Cargando mensajes…" : "Ver mensajes anteriores")}
         </button>
       )}

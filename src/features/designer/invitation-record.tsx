@@ -114,7 +114,12 @@ export default function InvitationRecord({
           <SentMessageRecord
             event={event}
             guests={guests}
-            initialGuest={params.get("guest")}
+            guestId={params.get("guest")}
+            onSelectGuest={(id) => {
+              const url = new URL(window.location.href);
+              url.searchParams.set("guest", id);
+              window.history.replaceState(null, "", url);
+            }}
           />
         )}
         {tab === "payments" && guests.data && (

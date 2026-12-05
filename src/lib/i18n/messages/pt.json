@@ -2650,5 +2650,9 @@
   "{v0} invitación": "{v0} convite",
   "{v0} invitaciones": "{v0} convites",
   "Mensajes enviados": "Mensagens enviadas",
-  "Todavía no hay mensajes enviados a este invitado.": "Ainda não há mensagens enviadas a este convidado."
+  "Todavía no hay mensajes enviados a este invitado.": "Ainda não há mensagens enviadas a este convidado.",
+  "Solo lectura": "Somente leitura",
+  "Copiar mensaje": "Copiar mensagem",
+  "Mensaje copiado": "Mensagem copiada",
+  "No se pudo copiar el mensaje.": "Não foi possível copiar a mensagem."
 }
