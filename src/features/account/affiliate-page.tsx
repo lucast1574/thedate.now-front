@@ -24,7 +24,7 @@ function AffiliateAccess({ user, wedding }: { user: User; wedding: boolean }) {
   const i18n = useTranslator();
 
   const router = useRouter();
-  const allowed = user.role === (wedding ? "planner" : "organizer");
+  const allowed = user.role !== "admin";
   useEffect(() => {
     if (!allowed) router.replace("/");
   }, [allowed, router]);

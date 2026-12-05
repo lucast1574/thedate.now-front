@@ -9,6 +9,7 @@ import Alert from "@/components/alert";
 import AuthPanel from "@/features/studio/auth-panel";
 import type { AccountFields, AuthMode, User } from "@/lib/events/types";
 type Invite = {
+  invitedBy?: string;
   email: string;
   eventTitle: string;
   kind: "wedding" | "general";
@@ -75,6 +76,7 @@ export default function Join({
           ...fields,
           action: mode,
           role: "user",
+          inviteToken: token,
         },
         i18n,
       );
@@ -119,7 +121,9 @@ export default function Join({
       >
         {invite && (
           <p className="join-summary">
-            {i18n("Te invitaron a colaborar en")}{" "}
+            {invite.invitedBy
+              ? i18n("{v0} te invitó a colaborar en", { v0: invite.invitedBy })
+              : i18n("Te invitaron a colaborar en")}{" "}
             <strong>{invite.eventTitle}</strong> {i18n("con")}{" "}
             <strong>{invite.email}</strong>
             {i18n(

@@ -1,4 +1,5 @@
 export function safeContinuation(value: string | null | undefined) {
+  if (value === "/?own=1") return value;
   return value &&
     /^\/(?:join\/[a-f0-9]{48}|admin|affiliates|profile|delete-account|organizar|compartir)$/.test(
       value,

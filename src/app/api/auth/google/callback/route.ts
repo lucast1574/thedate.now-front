@@ -60,6 +60,7 @@ export async function GET(request: Request) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       idToken: data.id_token,
+      inviteToken: next.startsWith("/join/") ? next.slice(6) : undefined,
       portal,
       referralCode: safeReferral(cookiesStore.get("thedate_referral")?.value),
     }),

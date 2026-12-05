@@ -16,8 +16,10 @@ export default function AuthPanel({
   initialEmail = "",
   googleNext = "/",
   context = "studio",
+  personalCreation = false,
 }: {
   context?: "studio" | "invitation";
+  personalCreation?: boolean;
   initialEmail?: string;
   googleNext?: string;
   wedding: boolean;
@@ -62,7 +64,7 @@ export default function AuthPanel({
                 : i18n("Que empiece el plan.")}
           </h1>
           <p>
-            {wedding
+            {wedding && !personalCreation
               ? i18n(
                   "Organiza cada boda con la pareja, sus invitados y todos los detalles en un mismo lugar.",
                 )
@@ -123,7 +125,7 @@ export default function AuthPanel({
                 : i18n("Crear cuenta y aceptar")
               : mode === "login"
                 ? i18n("Entrar")
-                : wedding
+                : wedding && !personalCreation
                   ? i18n("Crear cuenta de planner")
                   : i18n("Crear mi cuenta")}{" "}
           {!invitation && "↗"}

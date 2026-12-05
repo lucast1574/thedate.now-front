@@ -181,7 +181,7 @@ export default function WorkspaceSidebar({
         )}
       </nav>
       <div className="workspace-sidebar-bottom">
-        <ProductAlternative wedding={wedding} />
+        {!user.sharedAccessOnly && <ProductAlternative wedding={wedding} />}
         <Link
           className="workspace-user"
           href="/profile"

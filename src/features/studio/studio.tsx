@@ -5,6 +5,7 @@ import { ColorMemoryProvider } from "@/components/color-memory";
 import type { FormEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { Kind } from "@/lib/events/types";
+import OwnEvents from "./own-events";
 import AuthPanel from "./auth-panel";
 import StudioHeader from "./studio-header";
 import WorkspaceSidebar from "./workspace-sidebar";
@@ -38,7 +39,10 @@ export default function Studio({
       events.selected?.ownerId === session.user?.id,
   );
   const router = useRouter();
-  const creating = useSearchParams().get("new") === "1",
+  const query = useSearchParams();
+  const canCreate = !session.user?.sharedAccessOnly;
+  const ownEvents = query.get("own") === "1";
+  const creating = canCreate && query.get("new") === "1",
     wedding = portal === "wedding";
   function create() {
     events.createDraft();
@@ -93,12 +97,15 @@ export default function Studio({
           <AuthPanel
             wedding={wedding}
             googleEnabled={googleEnabled}
+            googleNext={ownEvents ? "/?own=1" : "/"}
+            personalCreation={ownEvents}
             busy={feedback.busy}
             error={feedback.error}
             onClearError={() => feedback.setError("")}
             onSignIn={async (fields, mode) => {
               await feedback.run(async () => {
-                await session.signIn(fields, mode);
+                const user = await session.signIn(fields, mode);
+                if (ownEvents && !user.sharedAccessOnly) create();
               });
             }}
           />
@@ -120,7 +127,16 @@ export default function Studio({
           }
         />
         <div className="workspace-content">
-          {events.selected || creating ? (
+          {ownEvents ? (
+            <OwnEvents
+              user={session.user}
+              wedding={wedding}
+              onEnabled={(user) => {
+                session.setUser(user);
+                create();
+              }}
+            />
+          ) : events.selected || creating ? (
             <EventWorkspace
               user={session.user}
               events={events}
@@ -133,7 +149,7 @@ export default function Studio({
             <>
               <Alert>{feedback.error}</Alert>
               <Alert variant="success">{feedback.notice}</Alert>
-              {session.user.role === "user" && (
+              {canCreate && session.user.role === "user" && (
                 <ProfessionalUpgrade
                   wedding={wedding}
                   onUpgrade={session.setUser}
@@ -148,7 +164,7 @@ export default function Studio({
               />
             </>
           )}
-          <ProductAlternative wedding={wedding} footer />
+          {canCreate && <ProductAlternative wedding={wedding} footer />}
         </div>
       </main>
     </ColorMemoryProvider>

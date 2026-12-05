@@ -4,10 +4,10 @@ import { money, statusLabel, type Affiliate } from "@/lib/account/types";
 import Icon from "@/components/icon";
 export default function AffiliateActivity({
   data,
-  wedding,
+  professional,
 }: {
   data: Affiliate;
-  wedding: boolean;
+  professional: boolean;
 }) {
   const i18n = useTranslator();
 
@@ -22,9 +22,13 @@ export default function AffiliateActivity({
           entries.map((e) => (
             <div className="partner-history-row" key={e.eventId}>
               <span>
-                <Link href={`/?event=${encodeURIComponent(e.eventId)}`}>
-                  {e.title}
-                </Link>
+                {e.source === "referral" ? (
+                  <span>{i18n("Compra por recomendación")}</span>
+                ) : (
+                  <Link href={`/?event=${encodeURIComponent(e.eventId)}`}>
+                    {e.title}
+                  </Link>
+                )}
                 <small>
                   {e.amount === 0
                     ? i18n("Revertida")
@@ -48,10 +52,15 @@ export default function AffiliateActivity({
           <div className="partner-empty">
             <Icon name="sparkle" />
             <p>
-              {i18n("Tu primera comisión empieza con tu próxima")}{" "}
-              {wedding ? i18n("boda") : i18n("celebración")}.
+              {professional
+                ? i18n(
+                    "Aquí verás las comisiones de tus eventos y recomendaciones.",
+                  )
+                : i18n("Aquí verás las compras hechas con tu enlace.")}
             </p>
-            <small>{i18n("Aparecerá aquí cuando completes el pago.")}</small>
+            <small>
+              {i18n("Las comisiones aparecen al confirmarse el pago.")}
+            </small>
           </div>
         )}
       </section>

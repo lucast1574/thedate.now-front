@@ -6,7 +6,7 @@ import { browserInstallationCookie } from "@/lib/auth/browser-installation";
 import { backendFetch, forwardJSON, invalidOrigin } from "./server";
 import { readRequestText, RequestBodyTooLarge } from "./request-body";
 const allowedPath =
-  /^(?:profile(?:\/professional)?|support\/tickets|events(?:\/[a-z0-9-]+(?:\/(?:wishlist(?:\/(?:metadata|reservations\/[a-zA-Z0-9-]+))?|guests(?:\/(?:import|[a-z0-9-]+))?|seating|activate|checkout|publish|deployment|delivery(?:\/retry)?|send-invitations|couple-invitations|couple-accounts|collaborators(?:\/[a-z0-9-]+)?|design(?:\/publish)?))?)?|maps\/resolve|templates|affiliates(?:\/(?:join|withdrawals))?|admin\/(?:support\/tickets(?:\/[a-z0-9-]+)?|overview|users(?:\/[a-z0-9-]+\/(?:role|events|withdrawals\/[a-z0-9-]+))?|withdrawals|events\/[a-z0-9-]+\/courtesy))$/;
+  /^(?:profile(?:\/(?:professional|own-events))?|support\/tickets|events(?:\/[a-z0-9-]+(?:\/(?:wishlist(?:\/(?:metadata|reservations\/[a-zA-Z0-9-]+))?|guests(?:\/(?:import|[a-z0-9-]+))?|seating|activate|checkout|publish|deployment|delivery(?:\/retry)?|send-invitations|couple-invitations|couple-accounts|collaborators(?:\/[a-z0-9-]+)?|design(?:\/publish)?))?)?|maps\/resolve|templates|affiliates(?:\/(?:join|withdrawals))?|admin\/(?:support\/tickets(?:\/[a-z0-9-]+)?|overview|users(?:\/[a-z0-9-]+\/(?:role|events|withdrawals\/[a-z0-9-]+))?|withdrawals|events\/[a-z0-9-]+\/courtesy))$/;
 
 export async function proxyStudio(
   request: Request,

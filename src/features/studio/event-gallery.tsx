@@ -33,7 +33,13 @@ export default function EventGallery({
     wedding = portal === "wedding";
   return (
     <section className="workspace-gallery">
-      <EventGalleryHeading wedding={wedding} onCreate={onCreate} />
+      {user.sharedAccessOnly ? (
+        <div className="gallery-heading">
+          <h1>{i18n("Invitaciones compartidas")}</h1>
+        </div>
+      ) : (
+        <EventGalleryHeading wedding={wedding} onCreate={onCreate} />
+      )}
       {pending.length > 0 && (
         <section className="demo-continuity-note">
           <h2>{i18n("Compras pendientes")}</h2>
@@ -59,6 +65,9 @@ export default function EventGallery({
           </span>
         </div>
       </div>
+      {!loading && user.sharedAccessOnly && items.length === 0 && (
+        <p>{i18n("Por ahora no tienes eventos compartidos.")}</p>
+      )}
       {loading ? (
         <p role="status">{i18n("Preparando tu galería…")}</p>
       ) : (
@@ -166,13 +175,15 @@ export default function EventGallery({
                 )}
             </article>
           ))}
-          <button className="invitation-new-card" onClick={onCreate}>
-            <Icon name="plus" />
-            <strong>
-              {wedding ? i18n("Crear otra boda") : i18n("Crear otro evento")}
-            </strong>
-            <span>{i18n("Nueva invitación")}</span>
-          </button>
+          {!user.sharedAccessOnly && (
+            <button className="invitation-new-card" onClick={onCreate}>
+              <Icon name="plus" />
+              <strong>
+                {wedding ? i18n("Crear otra boda") : i18n("Crear otro evento")}
+              </strong>
+              <span>{i18n("Nueva invitación")}</span>
+            </button>
+          )}
         </div>
       )}
     </section>

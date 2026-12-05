@@ -125,6 +125,7 @@ export type Guest = {
   sentAt?: string;
 };
 export type User = {
+  sharedAccessOnly?: boolean;
   googlePhotoUrl?: string;
   avatarVersion?: number;
   portals?: Kind[];

@@ -22,6 +22,7 @@ export default function SharedCelebrations({
   wedding: boolean;
   googleEnabled: boolean;
 }) {
+  const i18n = useTranslator();
   return (
     <AccountShell
       wedding={wedding}
@@ -30,8 +31,13 @@ export default function SharedCelebrations({
       next="/compartir"
     >
       {(user, update) =>
-        user.role === "admin" ||
-        user.role === (wedding ? "planner" : "organizer") ? (
+        user.sharedAccessOnly ? (
+          <section className="account-content">
+            <h1>{i18n("Invitaciones compartidas")}</h1>
+            <Link href="/">{i18n("Volver a mis eventos")}</Link>
+          </section>
+        ) : user.role === "admin" ||
+          user.role === (wedding ? "planner" : "organizer") ? (
           <SharedWorkspace user={user} wedding={wedding} />
         ) : (
           <ProfessionalUpgrade wedding={wedding} onUpgrade={update} />

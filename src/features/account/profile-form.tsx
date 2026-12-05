@@ -1,5 +1,6 @@
 import { useTranslator } from "@/lib/i18n/react";
 import { useState } from "react";
+import Link from "next/link";
 import UserAvatar from "@/components/user-avatar";
 import Alert from "@/components/alert";
 import { api } from "@/lib/api/client";
@@ -126,6 +127,11 @@ export default function ProfileForm({
           </form>
         </div>
         <BrowserNotifications userId={user.id} wedding={wedding} />
+        {user.role !== "admin" && (
+          <div className="profile-session">
+            <Link href="/affiliates">{i18n("Compartir TheDate")}</Link>
+          </div>
+        )}
         <div className="profile-session">
           <button
             type="button"

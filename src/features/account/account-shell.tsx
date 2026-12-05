@@ -122,7 +122,9 @@ export default function AccountShell({
             setUser(null);
           })
         )}
-        {user && <ProductAlternative wedding={wedding} footer />}
+        {user && !user.sharedAccessOnly && (
+          <ProductAlternative wedding={wedding} footer />
+        )}
       </div>
     </main>
   );

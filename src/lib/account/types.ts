@@ -37,8 +37,12 @@ export type AdminData = {
 export type Affiliate = {
   pendingCents?: number;
   managedEvents?: number;
+  rewardCents: number;
+  joined: boolean;
+  minimumWithdrawalCents: number;
   partnerEvents?: {
     eventId: string;
+    source?: "referral";
     title: string;
     kind: string;
     amount: number;

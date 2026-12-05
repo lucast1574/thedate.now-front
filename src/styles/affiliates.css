@@ -1,6 +1,12 @@
 .partner-page {
   max-width: 1180px;
 }
+.partner-page > .alert {
+  margin-bottom: 16px;
+}
+.partner-balances + .partner-section-heading {
+  margin-top: 24px;
+}
 .partner-heading {
   display: flex;
   align-items: center;
@@ -109,4 +115,54 @@
   font-size: 0.75rem;
   line-height: 1.6;
   display: block;
+}
+
+.affiliate-sharing {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 24px;
+  padding: clamp(16px, 4vw, 24px);
+  border: 1px solid var(--ui-border);
+  border-radius: 16px;
+  background: var(--ui-surface);
+}
+.affiliate-sharing :is(h2, p) {
+  margin: 0;
+}
+.affiliate-sharing > p,
+.affiliate-reward small {
+  color: var(--ui-muted);
+}
+.affiliate-share-controls,
+.own-event-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.affiliate-share-controls input {
+  min-width: 0;
+  flex: 1 1 16rem;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--ui-surface);
+}
+.affiliate-share-controls input:focus-visible {
+  outline: none;
+  background: var(--ui-soft);
+}
+.affiliate-share-controls .office-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.affiliate-reward {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--ui-border);
 }
