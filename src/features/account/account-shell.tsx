@@ -4,9 +4,8 @@ import { useTranslator } from "@/lib/i18n/react";
 import { useEffect, useState, type ReactNode } from "react";
 import Link from "next/link";
 import ProductAlternative from "@/features/studio/product-alternative";
-import StudioHeader from "@/features/studio/studio-header";
+import StudioAccess from "@/features/studio/studio-access";
 import WorkspaceSidebar from "@/features/studio/workspace-sidebar";
-import AuthPanel from "@/features/studio/auth-panel";
 import { api } from "@/lib/api/client";
 import type { User } from "@/lib/events/types";
 export default function AccountShell({
@@ -60,53 +59,51 @@ export default function AccountShell({
       active = false;
     };
   }, [i18n]);
+  if (!user)
+    return (
+      <StudioAccess
+        wedding={wedding}
+        googleEnabled={googleEnabled}
+        busy={busy}
+        error={error}
+        googleNext={next || `/${active}`}
+        loadingMessage={loading ? i18n("Cargando tu cuenta…") : undefined}
+        onClearError={() => setError("")}
+        onSignIn={async (fields, mode) => {
+          setBusy(true);
+          try {
+            const result = await api<{ user: User }>(
+              "/api/session",
+              "POST",
+              {
+                ...fields,
+                action: mode,
+                role: "user",
+              },
+              i18n,
+            );
+            setUser(result.user);
+          } catch (e) {
+            setError((e as Error).message);
+          } finally {
+            setBusy(false);
+          }
+        }}
+      />
+    );
+
   return (
     <main
-      className={`office ${user ? "workspace" : ""} ${wedding ? "office-wedding" : "office-general"}`}
+      className={`office workspace ${wedding ? "office-wedding" : "office-general"}`}
     >
-      {user ? (
-        <WorkspaceSidebar
-          wedding={wedding}
-          user={user}
-          active={active}
-          eventId={eventId}
-        />
-      ) : (
-        <StudioHeader wedding={wedding} />
-      )}
-      <div className={user ? "workspace-content" : ""}>
-        {loading ? (
-          <p className="account-loading">{i18n("Cargando tu cuenta…")}</p>
-        ) : !user ? (
-          <AuthPanel
-            wedding={wedding}
-            googleEnabled={googleEnabled}
-            busy={busy}
-            error={error}
-            googleNext={next || `/${active}`}
-            onClearError={() => setError("")}
-            onSignIn={async (fields, mode) => {
-              setBusy(true);
-              try {
-                const result = await api<{ user: User }>(
-                  "/api/session",
-                  "POST",
-                  {
-                    ...fields,
-                    action: mode,
-                    role: "user",
-                  },
-                  i18n,
-                );
-                setUser(result.user);
-              } catch (e) {
-                setError((e as Error).message);
-              } finally {
-                setBusy(false);
-              }
-            }}
-          />
-        ) : admin && user.role !== "admin" ? (
+      <WorkspaceSidebar
+        wedding={wedding}
+        user={user}
+        active={active}
+        eventId={eventId}
+      />
+      <div className="workspace-content">
+        {admin && user.role !== "admin" ? (
           <section className="account-content">
             <h1>{i18n("Acceso reservado.")}</h1>
             <p>
@@ -122,7 +119,7 @@ export default function AccountShell({
             setUser(null);
           })
         )}
-        {user && !user.sharedAccessOnly && (
+        {!user.sharedAccessOnly && (
           <ProductAlternative wedding={wedding} footer />
         )}
       </div>

@@ -49,10 +49,8 @@ test("saving edits returns to the gallery only after a successful save", async (
       },
     };
     for (const name of [
-      "auth-panel",
-      "studio-header",
+      "studio-access",
       "workspace-sidebar",
-      "studio-auth-art",
       "event-gallery",
       "product-alternative",
     ])
