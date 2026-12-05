@@ -9,15 +9,17 @@ export default function StudioAuthArt({ wedding }: { wedding: boolean }) {
   return (
     <div className="studio-auth-art" aria-hidden="true">
       <Image
-        src={wedding ? "/studio/wedding.webp" : "/studio/birthday.webp"}
+        src={wedding ? "/studio/wedding.webp" : "/studio/celebration.webp"}
         fill
         alt=""
         unoptimized
       />
       <AnimatedContent className="studio-auth-stationery">
-        <Icon name={wedding ? "flower" : "cake"} />
+        <Icon name={wedding ? "flower" : "mail"} />
         <span>
-          {wedding ? i18n("Valentina y Mateo") : i18n("Cumpleaños de Camila")}
+          {wedding
+            ? i18n("Valentina y Mateo")
+            : i18n("Una fecha para celebrar")}
         </span>
       </AnimatedContent>
     </div>
