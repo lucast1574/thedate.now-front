@@ -188,3 +188,37 @@
     content: attr(data-label);
   }
 }
+
+.sent-message-record h2 {
+  margin: 0 0 16px;
+  font-size: 17px;
+}
+.sent-message-recipient {
+  width: min(100%, 320px);
+  margin-bottom: 16px;
+}
+.sent-message-recipient .custom-listbox {
+  width: 100%;
+  text-align: start;
+}
+.sent-message-list {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+.sent-message-list li {
+  padding: 12px 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: 8px;
+}
+.sent-message-list time {
+  color: var(--ui-muted);
+  font-size: 12px;
+}
+.sent-message-list p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

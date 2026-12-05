@@ -15,6 +15,7 @@ import EventRecordDetails, {
 } from "@/features/manager/records/event-record-details";
 import DesignPreview from "./design-preview";
 import EventThankYou from "@/features/messages/event-thank-you";
+import SentMessageRecord from "@/features/messages/sent-message-record";
 import PaymentsWorkspace from "@/features/payments/payments-workspace";
 import { useGuestPayments } from "@/features/payments/use-guest-payments";
 
@@ -56,7 +57,9 @@ export default function InvitationRecord({
       <WorkspaceSidebar
         wedding={wedding}
         user={user}
-        active={tab === "invitation" ? "events" : tab}
+        active={
+          tab === "invitation" || tab === "sent-messages" ? "events" : tab
+        }
         eventId={event.id}
         recordEvent={event}
       />
@@ -77,6 +80,7 @@ export default function InvitationRecord({
                 ["guests", "users", i18n("Invitados")],
                 ["tables", "table", i18n("Mesas")],
                 ["gifts", "lucide:gift", i18n("Regalos")],
+                ["sent-messages", "lucide:send", i18n("Mensajes enviados")],
                 ["payments", "lucide:banknote", i18n("Pagos")],
               ] as const
             )
@@ -106,6 +110,13 @@ export default function InvitationRecord({
           <DesignPreview draft={event} downloadable />
         </div>
         <EventRecordDetails event={event} tab={tab} guests={guests} />
+        {tab === "sent-messages" && (
+          <SentMessageRecord
+            event={event}
+            guests={guests}
+            initialGuest={params.get("guest")}
+          />
+        )}
         {tab === "payments" && guests.data && (
           <div className="event-record-details">
             <PaymentsWorkspace

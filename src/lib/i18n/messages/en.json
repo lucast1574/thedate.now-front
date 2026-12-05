@@ -2648,5 +2648,7 @@
   "Valentina y Mateo": "Valentina and Mateo",
   "Una noche entre amigos": "An evening with friends",
   "{v0} invitación": "{v0} invitation",
-  "{v0} invitaciones": "{v0} invitations"
+  "{v0} invitaciones": "{v0} invitations",
+  "Mensajes enviados": "Sent messages",
+  "Todavía no hay mensajes enviados a este invitado.": "No messages have been sent to this guest yet."
 }

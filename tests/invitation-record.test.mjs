@@ -52,7 +52,7 @@ test("both invitation records keep account navigation and event records without 
     for (const title of ["Invitación", "Invitados", "Mesas", "Regalos"]) {
       assert.ok(markup.includes(title));
     }
-    assert.doesNotMatch(markup, /href="\/manager\/|Mensajes/);
+    assert.doesNotMatch(markup, /href="\/manager\/|Enviar respuesta/);
     assert.match(markup, /href="\/editor\/past%20event\?tab=guests"/);
     assert.match(markup, /data-downloadable="true"/);
     assert.match(markup, /Agradecimiento/);
@@ -65,7 +65,7 @@ test("both invitation records keep account navigation and event records without 
 });
 
 test("direct record links select the requested section without showing the planning workspace", () => {
-  for (const initialTab of ["guests", "tables", "gifts"]) {
+  for (const initialTab of ["guests", "tables", "gifts", "sent-messages"]) {
     const markup = renderToStaticMarkup(
       React.createElement(loadRecord(initialTab), {
         user: { id: "owner", name: "Ana", role: "user" },
@@ -78,9 +78,12 @@ test("direct record links select the requested section without showing the plann
         },
       }),
     );
-    const label = { guests: "Invitados", tables: "Mesas", gifts: "Regalos" }[
-      initialTab
-    ];
+    const label = {
+      guests: "Invitados",
+      tables: "Mesas",
+      gifts: "Regalos",
+      "sent-messages": "Mensajes enviados",
+    }[initialTab];
     assert.ok(markup.includes(`aria-label="${label}"`));
     assert.match(markup, /aria-pressed="true"/);
     assert.doesNotMatch(

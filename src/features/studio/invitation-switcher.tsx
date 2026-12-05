@@ -31,7 +31,6 @@ export default function InvitationSwitcher({
       <Listbox
         aria-label={i18n("Cambiar invitación")}
         value={selected?.isDemo ? "" : selected?.id || ""}
-        menuMinWidth={320}
         renderLabel={(option, trigger) => {
           const event = invitations.find((item) => item.id === option.value);
           if (!event) return option.label;

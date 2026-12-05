@@ -80,9 +80,9 @@
 }
 .invitation-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 275px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 270px));
   align-items: start;
-  gap: 24px;
+  gap: 20px;
 }
 .invitation-card {
   min-width: 0;
@@ -95,7 +95,9 @@
   position: relative;
   display: block;
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 156px;
   border-radius: 7px;
   background: var(--ui-soft);
 }
@@ -133,7 +135,7 @@
 .invitation-card-meta {
   display: grid;
   gap: 5px;
-  padding: 16px 10px 12px;
+  padding: 10px 8px 8px;
 }
 .card-status,
 .invitation-card-meta p {
@@ -145,7 +147,7 @@
 .invitation-card-meta h2 {
   margin: 0;
   font:
-    500 24px/1.2 var(--font-serif),
+    500 20px/1.2 var(--font-serif),
     serif;
   overflow-wrap: anywhere;
 }
@@ -232,6 +234,10 @@
     padding: 24px 16px 36px;
     gap: 24px;
   }
+  .invitation-grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+    gap: 16px;
+  }
   .gallery-heading {
     align-items: flex-start;
     flex-direction: column;
@@ -241,7 +247,6 @@
 }
 
 .gallery-past {
-  margin-top: 32px;
   scroll-margin-top: 24px;
 }
 .gallery-past h2 {

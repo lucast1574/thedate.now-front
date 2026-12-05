@@ -9,10 +9,12 @@ import RecordGuests from "./record-guests";
 import RecordTables from "./record-tables";
 import RecordGifts from "./record-gifts";
 
-type RecordTab = "invitation" | "guests" | "tables" | "gifts" | "payments";
+type RecordTab =
+  "invitation" | "guests" | "tables" | "gifts" | "payments" | "sent-messages";
 
 export function recordTab(value: string | null): RecordTab {
   if (value === "door") return "tables";
+  if (value === "messages" || value === "sent-messages") return "sent-messages";
   return value === "guests" ||
     value === "tables" ||
     value === "gifts" ||

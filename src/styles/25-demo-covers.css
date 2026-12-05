@@ -7,7 +7,7 @@
 .demo-cover-content {
   position: relative;
   height: 100%;
-  padding: 6cqw;
+  padding: 8px 6cqw 44px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -16,8 +16,8 @@
   text-align: center;
 }
 .demo-cover-content > .ui-icon {
-  width: 9cqw;
-  height: 9cqw;
+  width: 7cqw;
+  height: 7cqw;
   flex-shrink: 0;
 }
 .demo-cover-kicker {
@@ -28,20 +28,7 @@
 }
 .demo-cover-content strong {
   font:
-    400 clamp(16px, 9cqw, 30px)/1.06 var(--font-serif),
+    400 clamp(16px, 8cqw, 23px)/1.06 var(--font-serif),
     serif;
   overflow-wrap: anywhere;
-}
-.demo-cover-content p {
-  margin: 0;
-  font:
-    italic clamp(9px, 4cqw, 13px)/1.3 var(--font-serif),
-    serif;
-}
-.demo-cover-rule {
-  width: 16cqw;
-  height: 1px;
-  background: currentColor;
-  opacity: 0.45;
-  flex-shrink: 0;
 }

@@ -16,8 +16,6 @@ export default function DemoCover({ event }: { event: Event }) {
           {wedding ? i18n("CELEBREMOS EL AMOR") : i18n("THE DATE · A CELEBRAR")}
         </span>
         <strong>{event.title}</strong>
-        <span className="demo-cover-rule" />
-        <p>{event.description}</p>
       </div>
     </div>
   );

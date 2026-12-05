@@ -50,7 +50,7 @@
 }
 .workspace-invitation {
   min-width: 0;
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 .workspace-invitation-label {
   display: block;
@@ -65,7 +65,7 @@
   width: 100%;
   min-width: 0;
   gap: 8px;
-  padding: 12px;
+  padding: 8px 10px;
   border: 1px solid color-mix(in srgb, var(--ui-accent) 16%, transparent);
   border-radius: 10px;
   color: var(--ui-ink);
@@ -104,7 +104,7 @@
 .invitation-choice {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   text-align: left;
 }
 .invitation-choice-text {
@@ -128,8 +128,8 @@
 .invitation-choice-icon {
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
   border-radius: 7px;
   background: var(--ui-soft);
@@ -141,7 +141,7 @@
   font-family: var(--font-sans), Arial, sans-serif;
 }
 .listbox-menu:has(.invitation-choice) .listbox-option {
-  padding: 10px;
+  padding: 7px 8px;
   border-radius: 8px;
 }
 .listbox-menu:has(.invitation-choice) .listbox-option[aria-selected="true"] {

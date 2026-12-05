@@ -16,7 +16,7 @@ export async function proxyStudio(
 ) {
   const joined = path.join("/");
   const inboxPath =
-    /^events\/[a-z0-9-]+\/(?:conversations(?:\/[a-z0-9-]+(?:\/history)?)?|guest-payments|message-campaigns)$/;
+    /^events\/[a-z0-9-]+\/(?:conversations(?:\/[a-z0-9-]+(?:\/history)?)?|guest-payments|message-campaigns|sent-messages\/[a-z0-9-]+)$/;
   const deviceRegistration = joined === "devices" && method === "POST";
   const deviceRemoval =
     method === "DELETE" && /^devices\/[a-f0-9-]{36}$/.test(joined);
