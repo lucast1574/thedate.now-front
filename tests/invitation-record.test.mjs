@@ -86,6 +86,11 @@ test("direct record links select the requested section without showing the plann
     }[initialTab];
     assert.ok(markup.includes(`aria-label="${label}"`));
     assert.match(markup, /aria-pressed="true"/);
+    assert.match(
+      markup,
+      /href="\/" aria-current="page"[^>]*>.*Mis invitaciones/,
+    );
+    assert.equal((markup.match(/aria-current="page"/g) ?? []).length, 1);
     assert.doesNotMatch(
       markup,
       /Añadir invitado|Enviar invitaciones|Asignar automáticamente|Guardar cambios/,

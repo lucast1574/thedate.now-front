@@ -17,7 +17,7 @@ export default function WorkspaceSidebar({
   guard,
   wedding,
   user,
-  active = "events",
+  active: tool = "events",
   recordEvent,
 }: {
   eventId?: string;
@@ -48,6 +48,7 @@ export default function WorkspaceSidebar({
     closed,
   } = useActiveInvitation(user, wedding ? "wedding" : "general", eventId);
   const selected = recordEvent ?? activeInvitation;
+  const active = recordEvent ? "events" : tool;
   const paid = selected?.paymentStatus === "paid" && !selected.isDemo;
   const messagesClosed = Boolean(recordEvent) || closed;
   useBrowserPush(user.id, wedding);
@@ -76,15 +77,15 @@ export default function WorkspaceSidebar({
           if (guard && !guard()) return;
           router.push(
             ["guests", "tables", "gifts", "messages", "payments"].includes(
-              active,
+              tool,
             ) &&
               !event.isDemo &&
               event.paymentStatus === "paid"
               ? organizationEventHref(
                   event,
-                  active === "payments" && event.kind === "wedding"
+                  tool === "payments" && event.kind === "wedding"
                     ? "messages"
-                    : active,
+                    : tool,
                 )
               : event.isDemo || event.paymentStatus === "paid"
                 ? `/editor/${encodeURIComponent(event.id)}`
