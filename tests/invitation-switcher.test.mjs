@@ -40,3 +40,31 @@ test("the switcher appears only with multiple real invitations; demos do not cou
     );
   }
 });
+
+test("an archived invitation never becomes the displayed selection", () => {
+  const past = {
+    id: "past",
+    title: "Celebración pasada",
+    startAt: "2020-01-01T19:00:00Z",
+    timeZone: "America/Bogota",
+    paymentStatus: "paid",
+  };
+  const upcoming = {
+    ...past,
+    id: "upcoming",
+    title: "Celebración vigente",
+    startAt: "2099-01-01T19:00:00Z",
+  };
+  const render = (events) =>
+    renderToStaticMarkup(
+      React.createElement(Switcher, {
+        events,
+        selected: past,
+        onSelect: () => {},
+      }),
+    );
+
+  assert.equal(render([past]), "");
+  assert.match(render([past, upcoming]), /Elige tu invitación/);
+  assert.doesNotMatch(render([past, upcoming]), /Celebración pasada/);
+});

@@ -2,6 +2,7 @@ import { useTranslator } from "@/lib/i18n/react";
 import Icon from "@/components/icon";
 import { organizationEventDate } from "@/lib/events/organization-events";
 import Listbox from "@/components/listbox";
+import { useClock } from "@/components/use-clock";
 import type { Event } from "@/lib/events/types";
 import { eventReadOnly } from "@/lib/events/event-closure";
 export default function InvitationSwitcher({
@@ -16,21 +17,23 @@ export default function InvitationSwitcher({
   onSelect: (event: Event) => void;
 }) {
   const i18n = useTranslator();
+  const now = useClock();
 
   const invitations = events.filter(
-    (event) => !event.isDemo && !eventReadOnly(event),
+    (event) => !event.isDemo && !eventReadOnly(event, now),
   );
-  const pastSelection =
-    selected && eventReadOnly(selected) ? selected : undefined;
-  if (invitations.length < (pastSelection ? 1 : 2)) return null;
+  const selectedId =
+    invitations.find((event) => event.id === selected?.id)?.id ?? "";
+  const minimum = eventReadOnly(selected, now) ? 1 : 2;
+  if (invitations.length < minimum) return null;
   return (
     <div className="workspace-invitation">
       <span className="workspace-invitation-label">
-        {i18n(pastSelection ? "Invitación" : "Estás organizando")}
+        {i18n("Estás organizando")}
       </span>
       <Listbox
         aria-label={i18n("Cambiar invitación")}
-        value={selected?.isDemo ? "" : selected?.id || ""}
+        value={selectedId}
         renderLabel={(option, trigger) => {
           const event = invitations.find((item) => item.id === option.value);
           if (!event) return option.label;
@@ -57,17 +60,12 @@ export default function InvitationSwitcher({
         }}
         onValueChange={(id) => {
           const event = invitations.find((item) => item.id === id);
-          if (event) onSelect(event);
+          if (event && !eventReadOnly(event)) onSelect(event);
         }}
       >
-        {(!selected || selected.isDemo) && (
+        {!selectedId && (
           <option value="" disabled>
             {i18n("Elige tu invitación")}
-          </option>
-        )}
-        {pastSelection && (
-          <option value={pastSelection.id} disabled>
-            {pastSelection.title}
           </option>
         )}
         {invitations.map((event) => (
