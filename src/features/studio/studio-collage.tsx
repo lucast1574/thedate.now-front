@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import styles from "./studio-collage.module.css";
 
 const weddingPhotos = {
@@ -16,14 +17,38 @@ const celebrationPhotos = {
 };
 
 export default function StudioCollage({ wedding }: { wedding: boolean }) {
+  const collage = useRef<HTMLDivElement>(null);
+  const [revealed, setRevealed] = useState(false);
   const photos = wedding ? weddingPhotos : celebrationPhotos;
+
+  useEffect(() => {
+    const element = collage.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.intersectionRatio < 0.15) return;
+        setRevealed(true);
+        observer.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className={styles.collage} data-wedding={wedding || undefined}>
+    <div
+      ref={collage}
+      className={styles.collage}
+      data-wedding={wedding || undefined}
+      data-revealed={revealed || undefined}
+    >
       {Object.entries(photos).map(([area, { file, position }]) => (
         <div className={`${styles.tile} ${styles[area]}`} key={file}>
           <Image
             src={`/studio/${file}.webp`}
-            style={{ objectPosition: position }}
+            style={{ objectPosition: position, transformOrigin: position }}
             alt=""
             fill
             unoptimized
