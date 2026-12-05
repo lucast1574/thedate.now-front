@@ -37,6 +37,7 @@
 }
 
 .collage[data-wedding] {
+  --photo-divider: clamp(2px, 0.28vw, 4px) solid var(--ui-surface);
   isolation: isolate;
   grid-template: repeat(12, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
   gap: 0;
@@ -44,6 +45,9 @@
 
 .collage[data-wedding] .main {
   grid-area: 1 / 1 / 9 / 9;
+  z-index: 1;
+  border-inline-end: var(--photo-divider);
+  border-block-end: var(--photo-divider);
 }
 
 .collage[data-wedding] .upper {
@@ -56,6 +60,8 @@
 
 .collage[data-wedding] .wide {
   grid-area: 6 / 7 / 13 / 13;
+  border-inline-start: var(--photo-divider);
+  border-block-start: var(--photo-divider);
 }
 
 @media (prefers-reduced-motion: no-preference) {
