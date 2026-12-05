@@ -99,7 +99,7 @@
   position: absolute;
   inset: 0;
 }
-.studio-auth-art img {
+.studio-auth-photo img {
   object-fit: cover;
   object-position: center 56%;
 }
@@ -124,13 +124,6 @@
 .office-wedding .studio-auth-art {
   display: flex;
   flex-direction: column;
-}
-.office-wedding .studio-auth-photo {
-  position: relative;
-  flex: 1;
-}
-.office-wedding .studio-auth-photo img {
-  object-position: center 22%;
 }
 .office-wedding .studio-auth-stationery {
   position: static;
@@ -159,15 +152,11 @@
     margin: 0 24px 24px;
     border-radius: 10px;
   }
-  .office-general .studio-auth-art img {
+  .studio-auth-photo img {
     object-position: center 36%;
   }
   .office-wedding .studio-auth-art {
     aspect-ratio: auto;
-  }
-  .office-wedding .studio-auth-photo {
-    flex: none;
-    aspect-ratio: 1;
   }
   .studio-auth-stationery {
     inset: auto auto 16px 16px;

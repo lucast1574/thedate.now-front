@@ -1,0 +1,52 @@
+.collage {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr)) minmax(0, 1.18fr);
+  grid-template-areas:
+    "garden garden garden garden garden garden garden garden walk walk walk walk"
+    "garden garden garden garden garden garden garden garden flowers flowers flowers flowers"
+    "ceremony ceremony ceremony ceremony ceremony ceremony ceremony rings rings rings rings rings";
+  gap: clamp(8px, 0.85vw, 14px);
+  padding: clamp(12px, 1.75vw, 28px);
+  background: color-mix(in srgb, var(--ui-soft) 35%, var(--ui-surface));
+}
+
+.tile {
+  position: relative;
+  overflow: hidden;
+  background: var(--ui-soft);
+}
+
+.tile img {
+  object-fit: cover;
+}
+
+.garden {
+  grid-area: garden;
+}
+
+.walk {
+  grid-area: walk;
+}
+
+.flowers {
+  grid-area: flowers;
+}
+
+.ceremony {
+  grid-area: ceremony;
+}
+
+.rings {
+  grid-area: rings;
+}
+
+@media (max-width: 760px) {
+  .collage {
+    flex: none;
+    aspect-ratio: 10 / 11;
+    padding: 8px;
+  }
+}
