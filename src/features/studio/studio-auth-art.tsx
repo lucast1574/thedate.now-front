@@ -8,19 +8,23 @@ export default function StudioAuthArt({ wedding }: { wedding: boolean }) {
 
   return (
     <div className="studio-auth-art" aria-hidden="true">
-      <Image
-        src={
-          wedding ? "/studio/wedding.webp" : "/studio/family-celebration.webp"
-        }
-        fill
-        alt=""
-        unoptimized
-      />
+      <div className="studio-auth-photo">
+        <Image
+          src={
+            wedding
+              ? "/studio/wedding-mural.webp"
+              : "/studio/family-celebration.webp"
+          }
+          fill
+          alt=""
+          unoptimized
+        />
+      </div>
       <AnimatedContent className="studio-auth-stationery">
         <Icon name={wedding ? "flower" : "mail"} />
         <span>
           {wedding
-            ? i18n("Valentina y Mateo")
+            ? i18n("Historias de boda")
             : i18n("Una fecha para celebrar")}
         </span>
       </AnimatedContent>

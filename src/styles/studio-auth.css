@@ -95,6 +95,10 @@
   min-height: 520px;
   background: var(--ui-soft);
 }
+.studio-auth-photo {
+  position: absolute;
+  inset: 0;
+}
 .studio-auth-art img {
   object-fit: cover;
   object-position: center 56%;
@@ -117,6 +121,26 @@
   height: 20px;
   color: var(--ui-accent);
 }
+.office-wedding .studio-auth-art {
+  display: flex;
+  flex-direction: column;
+}
+.office-wedding .studio-auth-photo {
+  position: relative;
+  flex: 1;
+}
+.office-wedding .studio-auth-photo img {
+  object-position: center 22%;
+}
+.office-wedding .studio-auth-stationery {
+  position: static;
+  display: flex;
+  align-items: center;
+  max-width: none;
+  padding: 16px clamp(20px, 4vw, 48px);
+  border-top: 1px solid var(--ui-border);
+  font-size: clamp(22px, 2.3vw, 32px);
+}
 .office-general .studio-auth-stationery {
   color: white;
   background: #302043;
@@ -137,6 +161,13 @@
   }
   .office-general .studio-auth-art img {
     object-position: center 36%;
+  }
+  .office-wedding .studio-auth-art {
+    aspect-ratio: auto;
+  }
+  .office-wedding .studio-auth-photo {
+    flex: none;
+    aspect-ratio: 1;
   }
   .studio-auth-stationery {
     inset: auto auto 16px 16px;
